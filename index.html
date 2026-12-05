@@ -261,7 +261,6 @@
       width: 40px; z-index: 9998;
       display: flex; justify-content: center;
       cursor: grab; touch-action: none;
-      /* Container must not block page clicks — only the knob does */
       pointer-events: none;
     }
     .rope-container:active { cursor: grabbing; }
@@ -301,7 +300,7 @@
       box-shadow: inset -2px -2px 4px rgba(0,0,0,0.3), 0 4px 10px rgba(0,0,0,0.3);
       margin-top: -4px; position: relative;
       transition: transform .3s var(--e-bounce), box-shadow .3s;
-      pointer-events: auto; /* only the knob is interactive */
+      pointer-events: auto; 
       cursor: grab;
     }
     .rope-knob::after {
@@ -842,6 +841,17 @@
               <h4>Strapwear</h4>
               <p>A modern e-commerce storefront for straps and accessories — clean product grids, filtering and a smooth, distraction-free shopping flow.</p>
               <div class="pitem__tags"><span>React</span><span>Vercel</span><span>E-commerce</span></div>
+            </div>
+            <span class="pitem__go">↗</span>
+          </a>
+
+          <!-- NEW PROJECT 05 ADDED HERE -->
+          <a href="https://kathmandu-lens.vercel.app" target="_blank" rel="noopener" class="pitem rv">
+            <span class="pitem__num">05</span>
+            <div>
+              <h4>The Kathmandu Lens</h4>
+              <p>An interactive street photography map of Kathmandu. Built with React and Leaflet, it pins exact shooting locations, camera settings, and the stories behind the photos.</p>
+              <div class="pitem__tags"><span>React</span><span>Leaflet</span><span>UI/UX</span><span>Vercel</span></div>
             </div>
             <span class="pitem__go">↗</span>
           </a>
