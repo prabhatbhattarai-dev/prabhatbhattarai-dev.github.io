@@ -442,7 +442,12 @@
     .btn:hover { transform: translateY(-2px); }
     .btn--ghost:hover { background: var(--surface); border-color: var(--accent); color: var(--accent); }
     .hdr__cta { font-size: .85rem; padding: .55rem 1.1rem; }
-    @media (max-width: 720px) { .hdr__cta { display: none; } .theme-btn__label { display: none; } .theme-btn { padding: .55rem; border-radius: 50%; } }
+    
+    @media (max-width: 850px) { 
+      .hdr__cta { display: none; } 
+      .theme-btn__label { display: none; } 
+      .theme-btn { padding: .55rem; border-radius: 50%; } 
+    }
     @media (max-width: 1000px) { .menu-btn { display: inline-flex; align-items: center; justify-content: center; } }
 
     /* ==========================================================
@@ -648,6 +653,7 @@
         <a href="#services">What I do</a>
         <a href="#work">Work</a>
         <a href="#story">Story</a>
+        <a href="#resume">Resume</a>
         <a href="#contact">Contact</a>
       </nav>
 
@@ -657,6 +663,10 @@
           <svg class="theme-btn__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <span class="theme-btn__label">Dark</span>
         </button>
+        
+        <!-- HEADER RESUME BUTTON -->
+        <a href="Prabhat_Bhattarai_Resume_IT.pdf" target="_blank" rel="noopener" class="btn btn--ghost hdr__cta" style="margin-right: 0.5rem;">Resume</a>
+        
         <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
           <span></span><span></span><span></span>
         </button>
@@ -670,6 +680,7 @@
     <a href="#services">What I do</a>
     <a href="#work">Work</a>
     <a href="#story">Story</a>
+    <a href="#resume">Resume</a>
     <a href="#contact">Contact</a>
   </nav>
 
@@ -692,6 +703,7 @@
             <div style="display: flex; gap: .75rem; margin-bottom: 2rem; flex-wrap: wrap;">
               <a href="#work" class="btn btn--accent">View portfolio</a>
               <a href="#contact" class="btn btn--ghost">Book a shoot</a>
+              <a href="Prabhat_Bhattarai_Resume_IT.pdf" target="_blank" rel="noopener" class="btn btn--ghost">Resume ↗</a>
             </div>
 
             <div style="display: flex; flex-wrap: wrap; gap: .45rem;">
@@ -876,11 +888,41 @@
       </div>
     </section>
 
-    <!-- 04 / CERTIFICATES -->
-    <section class="section" id="certificates">
+    <!-- 04 / RESUME -->
+    <section class="section" id="resume">
       <div class="shell">
         <div class="section__head rv">
           <span class="section__index">04</span>
+          <h2 class="section__title">The <em>Resume.</em></h2>
+        </div>
+
+        <div class="rv" style="background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 2.5rem; display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; justify-content: space-between; transition: all .4s var(--e-soft);" onmouseover="this.style.borderColor='var(--accent)'; this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='var(--line)'; this.style.transform='none'">
+          
+          <div style="flex: 1; min-width: 300px;">
+            <h3 style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: .5rem;">Prabhat Bhattarai — IT Resume</h3>
+            <div style="font-size: .85rem; color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 1rem;">PDF Document</div>
+            <p style="font-size: .95rem; color: var(--muted); max-width: 50ch; margin-bottom: 1.5rem; line-height: 1.6;">
+              Get a detailed overview of my education, technical skills, and experience in web development, design, and photography. Feel free to view it in your browser or download a copy for your records.
+            </p>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+              <a href="Prabhat_Bhattarai_Resume_IT.pdf" target="_blank" rel="noopener" class="btn btn--accent">View Resume</a>
+              <a href="Prabhat_Bhattarai_Resume_IT.pdf" download class="btn btn--ghost">Download PDF ↓</a>
+            </div>
+          </div>
+
+          <!-- PDF Icon Graphic -->
+          <div style="width: 120px; height: 160px; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius-control); display: grid; place-items: center; color: var(--accent); flex-shrink: 0; position: relative;">
+             <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / CERTIFICATES -->
+    <section class="section" id="certificates">
+      <div class="shell">
+        <div class="section__head rv">
+          <span class="section__index">05</span>
           <h2 class="section__title">Proof of <em>learning.</em></h2>
         </div>
 
@@ -895,11 +937,11 @@
       </div>
     </section>
 
-    <!-- 05 / CONTACT -->
+    <!-- 06 / CONTACT -->
     <section class="section" id="contact">
       <div class="shell">
         <div class="section__head rv">
-          <span class="section__index">05</span>
+          <span class="section__index">06</span>
           <h2 class="section__title">Get in <em>touch.</em></h2>
         </div>
 
