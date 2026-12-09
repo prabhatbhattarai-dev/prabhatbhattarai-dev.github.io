@@ -574,19 +574,36 @@
     .foot { padding: 1.9rem 0; background: var(--surface); border-top: 1px solid var(--line); }
     .foot__inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: .78rem; color: var(--muted); }
 
-    /* Reveal Base */
-    .rv { opacity: 0; transform: translateY(20px); transition: opacity .9s var(--e-soft), transform .9s var(--e-soft); }
-    body.ready .rv.is-in { opacity: 1; transform: none; }
-
-    /* Sliding Effect for Timeline */
-    .tl-item.rv { transform: translateX(-50px); } /* Slide in from left */
-    .tl-item.rv:nth-child(even) { transform: translateX(50px); } /* Slide in from right */
-    body.ready .tl-item.rv.is-in { opacity: 1; transform: translateX(0); }
+    /* ==========================================================
+       SCROLL REVEAL ANIMATIONS (The Magic)
+       ========================================================== */
+    .rv { opacity: 0; transition: opacity 1s var(--e-soft), transform 1s var(--e-soft); will-change: opacity, transform; }
     
-    /* Staggered delay so they don't all appear at once */
-    body.ready .tl-item.rv.is-in:nth-child(1) { transition-delay: 0.1s; }
-    body.ready .tl-item.rv.is-in:nth-child(2) { transition-delay: 0.2s; }
-    body.ready .tl-item.rv.is-in:nth-child(3) { transition-delay: 0.3s; }
+    /* Slide Up */
+    .rv.anim-up { transform: translateY(50px); }
+    
+    /* Slide Down */
+    .rv.anim-down { transform: translateY(-50px); }
+    
+    /* Slide Left */
+    .rv.anim-left { transform: translateX(-50px); }
+    
+    /* Slide Right */
+    .rv.anim-right { transform: translateX(50px); }
+    
+    /* Zoom In */
+    .rv.anim-zoom { transform: scale(0.9); }
+    
+    /* Rotate & Slide */
+    .rv.anim-rotate { transform: translateY(40px) rotate(3deg); }
+
+    /* Active State for all */
+    body.ready .rv.is-in { opacity: 1; transform: translate(0) scale(1) rotate(0); }
+    
+    /* Staggered delays for lists */
+    body.ready .rv.is-in:nth-child(1) { transition-delay: 0.1s; }
+    body.ready .rv.is-in:nth-child(2) { transition-delay: 0.2s; }
+    body.ready .rv.is-in:nth-child(3) { transition-delay: 0.3s; }
 
     @media (max-width: 1000px) {
       .nav { display: none; }
@@ -600,9 +617,8 @@
       .contact__val { font-size: 1.05rem; }
       .cursor, .rope-container { display: none !important; }
       
-      /* Disable slide on mobile to prevent horizontal scroll */
-      .tl-item.rv, .tl-item.rv:nth-child(even) { transform: translateY(20px); }
-      body.ready .tl-item.rv.is-in { transform: none; }
+      /* Adjust animations for mobile to prevent horizontal scroll issues */
+      .rv.anim-left, .rv.anim-right { transform: translateY(30px); }
     }
   </style>
 </head>
@@ -677,7 +693,6 @@
           <span class="theme-btn__label">Dark</span>
         </button>
         
-        <!-- HEADER RESUME BUTTON -->
         <a href="Prabhat_Bhattarai_Resume_IT.pdf" target="_blank" rel="noopener" class="btn btn--ghost hdr__cta" style="margin-right: 0.5rem;">Resume</a>
         
         <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
@@ -701,7 +716,7 @@
     <!-- HERO -->
     <section class="hero">
       <div class="shell">
-        <div class="hero__main rv">
+        <div class="hero__main rv anim-up">
           <div class="hero__left">
             <h1 class="hero__title">
               <span class="line">Light,</span>
@@ -730,7 +745,7 @@
             </div>
           </div>
 
-          <div class="hero__visual">
+          <div class="hero__visual rv anim-rotate">
             <div class="hero__frame">
               <img src="profilewebsite.jpg" alt="Prabhat Bhattarai — portrait" loading="eager" onerror="this.style.display='none';">
               <span class="hero__badge">KTM — NP</span>
@@ -755,13 +770,13 @@
     <!-- 01 / WHAT I DO -->
     <section class="section" id="services">
       <div class="shell">
-        <div class="section__head rv">
+        <div class="section__head rv anim-down">
           <span class="section__index">01</span>
           <h2 class="section__title">What I <em>do.</em></h2>
         </div>
 
         <div class="services">
-          <article class="service service--feature rv">
+          <article class="service service--feature rv anim-zoom">
             <div class="service__media">
               <img src="photography-01.jpg" alt="Selected photograph" loading="lazy" onerror="this.style.display='none';">
             </div>
@@ -775,7 +790,7 @@
             </div>
           </article>
 
-          <article class="service rv">
+          <article class="service rv anim-up">
             <span class="service__num">(02)</span>
             <h3>Web Development</h3>
             <p>Fast, accessible, maintainable websites — from static landing pages to full-stack applications with modern frameworks.</p>
@@ -784,7 +799,7 @@
             </div>
           </article>
 
-          <article class="service rv">
+          <article class="service rv anim-up">
             <span class="service__num">(03)</span>
             <h3>UI / UX Design</h3>
             <p>Interfaces that feel effortless. Design systems, prototypes and thoughtful user flows — all crafted in Figma.</p>
@@ -793,7 +808,7 @@
             </div>
           </article>
 
-          <article class="service rv" style="grid-column: 1 / -1;">
+          <article class="service rv anim-up" style="grid-column: 1 / -1;">
             <span class="service__num">(04)</span>
             <h3>Video Editing</h3>
             <p>Motion, pacing and story. Short-form content, brand films and reels edited with a cinematic eye — colour-graded and sound-designed.</p>
@@ -808,18 +823,18 @@
     <!-- 02 / WORK -->
     <section class="section" id="work">
       <div class="shell">
-        <div class="section__head rv">
+        <div class="section__head rv anim-down">
           <span class="section__index">02</span>
           <h2 class="section__title">Selected <em>work.</em></h2>
         </div>
 
-        <div class="subhead rv">
+        <div class="subhead rv anim-left">
           <h3>Digital projects</h3>
           <span>Web · 2024 — 2026</span>
         </div>
 
         <div class="plist">
-          <a href="https://sathi-ai-vbja.onrender.com" target="_blank" rel="noopener" class="pitem rv">
+          <a href="https://sathi-ai-vbja.onrender.com" target="_blank" rel="noopener" class="pitem rv anim-right">
             <span class="pitem__num">01</span>
             <div>
               <h4>Sathi AI</h4>
@@ -829,7 +844,7 @@
             <span class="pitem__go">↗</span>
           </a>
 
-          <a href="https://chiya-san.vercel.app/" target="_blank" rel="noopener" class="pitem rv">
+          <a href="https://chiya-san.vercel.app/" target="_blank" rel="noopener" class="pitem rv anim-right">
             <span class="pitem__num">02</span>
             <div>
               <h4>Chiya SAN</h4>
@@ -839,7 +854,7 @@
             <span class="pitem__go">↗</span>
           </a>
 
-          <a href="https://prabhatbhattarai-dev.github.io" target="_blank" rel="noopener" class="pitem rv">
+          <a href="https://prabhatbhattarai-dev.github.io" target="_blank" rel="noopener" class="pitem rv anim-right">
             <span class="pitem__num">03</span>
             <div>
               <h4>Personal Portfolio</h4>
@@ -849,7 +864,7 @@
             <span class="pitem__go">↗</span>
           </a>
 
-          <a href="https://strapwear.vercel.app/" target="_blank" rel="noopener" class="pitem rv">
+          <a href="https://strapwear.vercel.app/" target="_blank" rel="noopener" class="pitem rv anim-right">
             <span class="pitem__num">04</span>
             <div>
               <h4>Strapwear</h4>
@@ -859,7 +874,7 @@
             <span class="pitem__go">↗</span>
           </a>
 
-          <a href="https://kathmandu-lens.vercel.app" target="_blank" rel="noopener" class="pitem rv">
+          <a href="https://kathmandu-lens.vercel.app" target="_blank" rel="noopener" class="pitem rv anim-right">
             <span class="pitem__num">05</span>
             <div>
               <h4>Hamro Map</h4>
@@ -869,7 +884,7 @@
             <span class="pitem__go">↗</span>
           </a>
 
-          <a href="https://prabhatbhattarai.info.np/pranishstore/" target="_blank" rel="noopener" class="pitem rv">
+          <a href="https://prabhatbhattarai.info.np/pranishstore/" target="_blank" rel="noopener" class="pitem rv anim-right">
             <span class="pitem__num">06</span>
             <div>
               <h4>Pranish Store</h4>
@@ -885,13 +900,14 @@
     <!-- 03 / STORY -->
     <section class="section" id="story">
       <div class="shell">
-        <div class="section__head rv">
+        <div class="section__head rv anim-down">
           <span class="section__index">03</span>
           <h2 class="section__title">The <em>story.</em></h2>
         </div>
 
         <div class="timeline">
-          <div class="tl-item rv">
+          <!-- Timeline items use their own alternating animation classes now -->
+          <div class="tl-item rv anim-left">
             <div class="tl-when">2025 — Present</div>
             <div class="tl-body">
               <h4>Bachelor of Information Technology</h4>
@@ -900,7 +916,7 @@
             </div>
           </div>
 
-          <div class="tl-item rv">
+          <div class="tl-item rv anim-right">
             <div class="tl-when">2023 — Present</div>
             <div class="tl-body">
               <h4>Independent Photographer</h4>
@@ -909,7 +925,7 @@
             </div>
           </div>
 
-          <div class="tl-item rv">
+          <div class="tl-item rv anim-left">
             <div class="tl-when">2023 — 2025</div>
             <div class="tl-body">
               <h4>High School Diploma</h4>
@@ -924,12 +940,12 @@
     <!-- 04 / RESUME -->
     <section class="section" id="resume">
       <div class="shell">
-        <div class="section__head rv">
+        <div class="section__head rv anim-down">
           <span class="section__index">04</span>
           <h2 class="section__title">The <em>Resume.</em></h2>
         </div>
 
-        <div class="rv" style="background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 2.5rem; display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; justify-content: space-between; transition: all .4s var(--e-soft);" onmouseover="this.style.borderColor='var(--accent)'; this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='var(--line)'; this.style.transform='none'">
+        <div class="rv anim-zoom" style="background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 2.5rem; display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; justify-content: space-between; transition: all .4s var(--e-soft);" onmouseover="this.style.borderColor='var(--accent)'; this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='var(--line)'; this.style.transform='none'">
           
           <div style="flex: 1; min-width: 300px;">
             <h3 style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: .5rem;">Prabhat Bhattarai — IT Resume</h3>
@@ -954,12 +970,12 @@
     <!-- 05 / CERTIFICATES -->
     <section class="section" id="certificates">
       <div class="shell">
-        <div class="section__head rv">
+        <div class="section__head rv anim-down">
           <span class="section__index">05</span>
           <h2 class="section__title">Proof of <em>learning.</em></h2>
         </div>
 
-        <a href="https://coursera.org/verify/3MAW4BCY97HU" target="_blank" rel="noopener" class="cert rv">
+        <a href="https://coursera.org/verify/3MAW4BCY97HU" target="_blank" rel="noopener" class="cert rv anim-up">
           <img src="jira.jpg" alt="Coursera Jira Certificate">
           <div>
             <h4>Get Started with Jira</h4>
@@ -973,20 +989,20 @@
     <!-- 06 / CONTACT -->
     <section class="section" id="contact">
       <div class="shell">
-        <div class="section__head rv">
+        <div class="section__head rv anim-down">
           <span class="section__index">06</span>
           <h2 class="section__title">Get in <em>touch.</em></h2>
         </div>
 
-        <p class="rv" style="font-family: var(--font-serif); font-size: clamp(2.1rem, 4.6vw, 3.6rem); line-height: 1.06; max-width: 22ch; margin-bottom: 1.35rem;">
+        <p class="rv anim-up" style="font-family: var(--font-serif); font-size: clamp(2.1rem, 4.6vw, 3.6rem); line-height: 1.06; max-width: 22ch; margin-bottom: 1.35rem;">
           Have a shoot or a project <em>in mind?</em><br>
           Let's make something worth keeping.
         </p>
-        <p class="rv" style="font-size: .98rem; color: var(--muted); max-width: 48ch; margin-bottom: 2.5rem;">
+        <p class="rv anim-up" style="font-size: .98rem; color: var(--muted); max-width: 48ch; margin-bottom: 2.5rem;">
           Available for photography commissions, freelance web projects, video editing and short-term collaborations. I reply within a few hours.
         </p>
 
-        <div class="contact__list rv">
+        <div class="contact__list rv anim-left">
           <a class="contact__row" href="mailto:prabhatbhattarai456@gmail.com">
             <span class="contact__lbl">Email</span>
             <span class="contact__val">prabhatbhattarai456@gmail.com</span>
@@ -1004,7 +1020,7 @@
           </a>
         </div>
 
-        <button class="copy-btn rv" id="copyEmail">Copy email</button>
+        <button class="copy-btn rv anim-zoom" id="copyEmail">Copy email</button>
       </div>
     </section>
   </main>
@@ -1133,7 +1149,6 @@
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!document.startViewTransition || reduce) { applyTheme(); return; }
 
-      // Find the knob position so the reveal radiates from the rope
       const knob = document.querySelector('.rope-knob');
       let originX = window.innerWidth / 2;
       let originY = 0;
