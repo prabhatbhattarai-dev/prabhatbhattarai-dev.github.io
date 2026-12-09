@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Prabhat Bhattarai — Full-Stack Web Developer, UI/UX Designer & Photographer. Light, form and code, from Kathmandu, Nepal.">
+  <meta name="description" content="Prabhat Bhattarai — Photographer, Web Developer & Designer. Light, form and code, from Kathmandu, Nepal.">
   <meta name="theme-color" content="#FBF6EC">
-  <title>Prabhat Bhattarai — Full-Stack Web Developer</title>
+  <title>Prabhat Bhattarai — Photographer & Developer</title>
   <link rel="icon" type="image/png" href="favicon.png?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -96,7 +96,7 @@
     }
 
     /* ==========================================================
-       LOADING SCREEN (ENHANCED)
+       LOADING SCREEN
        ========================================================== */
     #loader {
       position: fixed; inset: 0; z-index: 9999;
@@ -109,47 +109,24 @@
       will-change: transform;
     }
     #loader.exit {
-      transform: translateY(-100%) scale(0.95);
+      transform: translateY(-100%);
       border-radius: 0 0 50% 50% / 0 0 8vw 8vw;
       visibility: hidden; pointer-events: none;
     }
 
-    /* Glow Background */
     #loader::before {
       content: ''; position: absolute; pointer-events: none;
-      width: 80vmax; height: 80vmax; left: 50%; top: 50%; margin: -40vmax 0 0 -40vmax;
-      background: radial-gradient(circle, rgba(201,147,46,.28) 0%, rgba(201,147,46,.08) 40%, transparent 70%);
-      animation: ldGlow 8s ease-in-out infinite alternate;
+      width: 70vmax; height: 70vmax; left: 50%; top: 50%; margin: -35vmax 0 0 -35vmax;
+      background: radial-gradient(circle, rgba(201,147,46,.24) 0%, rgba(201,147,46,.08) 35%, transparent 65%);
+      animation: ldGlow 6s ease-in-out infinite alternate;
     }
     @keyframes ldGlow {
-      from { transform: translate(-10%, -10%) scale(.9) rotate(0deg); }
-      to   { transform: translate(10%, 10%) scale(1.2) rotate(15deg); }
+      from { transform: translate(-12%, -8%) scale(.9); }
+      to   { transform: translate(12%, 10%) scale(1.15); }
     }
-
-    /* Floating Particles */
-    .ld-particles { position: absolute; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
-    .particle {
-      position: absolute; bottom: -10px; background: rgba(232, 193, 88, 0.7);
-      border-radius: 50%; box-shadow: 0 0 10px rgba(232,193,88,0.9);
-      animation: floatUp linear infinite;
-    }
-    @keyframes floatUp {
-      0% { transform: translateY(0) scale(1); opacity: 0; }
-      10% { opacity: 0.8; }
-      90% { opacity: 0.8; }
-      100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
-    }
-
-    /* Scanline Overlay */
-    .ld-scanline {
-      position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: 0.15;
-      background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.8) 51%);
-      background-size: 100% 4px; animation: scanlineMove 10s linear infinite;
-    }
-    @keyframes scanlineMove { from { background-position: 0 0; } to { background-position: 0 100vh; } }
 
     .ld-header {
-      position: relative; z-index: 3; display: flex; align-items: center; gap: .6rem;
+      position: relative; z-index: 1; display: flex; align-items: center; gap: .6rem;
       font-size: .9rem; font-weight: 500; letter-spacing: .05em;
       opacity: 0; animation: ldFadeDown .8s var(--e-soft) .1s forwards;
     }
@@ -158,11 +135,11 @@
       animation: ldBlink 1.2s ease-in-out infinite;
     }
     @keyframes ldFadeDown { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
-    @keyframes ldBlink { 0%, 100% { opacity: .3; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.4); box-shadow: 0 0 10px #E8C158; } }
+    @keyframes ldBlink { 0%, 100% { opacity: .3; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.2); } }
     @keyframes ldFadeIn { to { opacity: 1; } }
 
     .ld-center {
-      position: relative; z-index: 3;
+      position: relative; z-index: 1;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       margin: auto 0; width: 100%; max-width: 400px; align-self: center;
       transition: opacity .5s ease, transform .8s var(--e-soft);
@@ -175,8 +152,7 @@
       display: grid; place-items: center;
       animation: ldPop .9s var(--e-bounce) .1s both;
     }
-    @keyframes ldPop { from { opacity: 0; transform: scale(.4) rotate(-45deg); } to { opacity: 1; transform: none; } }
-    
+    @keyframes ldPop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
     .ld-ring {
       position: absolute; inset: 0; border-radius: 50%;
       background: conic-gradient(from 0deg, transparent 0 55%, #E8C158 100%);
@@ -185,13 +161,12 @@
       animation: ldSpin 1.4s linear infinite;
     }
     @keyframes ldSpin { to { transform: rotate(360deg); } }
-    
     .ld-pulse {
       position: absolute; inset: 10px; border-radius: 50%; border: 1px solid #C9932E; opacity: 0;
       animation: ldPulse 2.4s ease-out infinite;
     }
     .ld-pulse--2 { animation-delay: 1.2s; }
-    @keyframes ldPulse { 0% { opacity: .8; transform: scale(1); } 100% { opacity: 0; transform: scale(1.8); } }
+    @keyframes ldPulse { 0% { opacity: .7; transform: scale(1); } 100% { opacity: 0; transform: scale(1.7); } }
 
     .ld-avatar {
       width: 84px; height: 84px; border-radius: 50%; overflow: hidden;
@@ -203,16 +178,14 @@
     }
     .ld-avatar img { width: 100%; height: 100%; object-fit: cover; z-index: 1; position: relative; }
 
-    /* Enhanced 3D Pills */
-    .ld-pills { display: flex; flex-direction: column; gap: 0.5rem; width: 100%; counter-reset: pill; perspective: 1000px; }
+    .ld-pills { display: flex; flex-direction: column; gap: 0.5rem; width: 100%; counter-reset: pill; }
     .ld-pill {
       position: relative; overflow: hidden;
       width: 100%; height: 52px; border-radius: 999px;
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 1.5rem; font-size: 0.9rem; font-weight: 500; color: rgba(255,255,255,0.9);
       opacity: 0; box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-      transform-style: preserve-3d; backface-visibility: hidden;
-      animation: ldPillIn3D .9s var(--e-bounce) forwards, ldPillFloat 3.4s ease-in-out infinite alternate;
+      animation: ldPillIn .9s var(--e-bounce) forwards, ldPillFloat 3.4s ease-in-out infinite alternate;
       animation-delay: var(--d), calc(var(--d) + 1s);
     }
     .ld-pill::before {
@@ -221,7 +194,7 @@
     }
     .ld-pill::after {
       content: ''; position: absolute; inset: 0; pointer-events: none;
-      background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.3) 50%, transparent 70%);
+      background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.22) 50%, transparent 70%);
       transform: translateX(-120%);
       animation: ldShimmer 2.6s ease-in-out infinite;
       animation-delay: calc(var(--d) + 1.2s);
@@ -233,15 +206,15 @@
     .ld-pill:nth-child(5) { background: #B85D2B; --d: .78s; --x: -70px; }
     .ld-pill:nth-child(6) { background: #E3DCD6; color: #1C1C1C; --d: .90s; --x: 70px; }
 
-    @keyframes ldPillIn3D {
-      0% { opacity: 0; transform: perspective(800px) rotateX(-90deg) translateY(50px) scale(.9); }
-      100% { opacity: 1; transform: perspective(800px) rotateX(0deg) translateY(0) scale(1); }
+    @keyframes ldPillIn {
+      from { opacity: 0; transform: translateX(var(--x)) scale(.92); }
+      to   { opacity: 1; transform: none; }
     }
     @keyframes ldPillFloat { from { translate: 0 -2px; } to { translate: 0 3px; } }
     @keyframes ldShimmer { 0% { transform: translateX(-120%); } 55%, 100% { transform: translateX(120%); } }
 
     .ld-footer {
-      position: relative; z-index: 3; display: flex; flex-direction: column; gap: 0.5rem;
+      position: relative; z-index: 1; display: flex; flex-direction: column; gap: 0.5rem;
       transition: opacity .5s ease, transform .8s var(--e-soft);
     }
     .ld-status {
@@ -255,33 +228,23 @@
 
     .ld-counter-row { position: relative; display: flex; align-items: flex-end; justify-content: space-between; padding-bottom: 1rem; }
     .ld-counter-row::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(255,255,255,0.18); }
-    
     .ld-counter {
       font-family: var(--font-mono); font-size: clamp(4rem, 12vw, 6rem); font-weight: 700; line-height: 0.8; letter-spacing: -0.05em;
       opacity: 0; animation: ldFadeIn .8s ease .4s forwards; transition: color .4s;
-      will-change: transform, text-shadow;
     }
-    #loader.done .ld-counter { color: #E8C158; text-shadow: 0 0 30px rgba(232,193,88,0.6); }
-    
-    /* Number Pop Animation */
-    .ld-counter.pop { animation: counterPop 0.15s ease-out forwards; }
-    @keyframes counterPop { 0% { transform: scale(1); } 50% { transform: scale(1.08); text-shadow: 0 0 20px #E8C158; } 100% { transform: scale(1); } }
-
+    #loader.done .ld-counter { color: #E8C158; }
     .ld-pct {
       font-family: var(--font-serif); font-style: italic; font-size: clamp(1.6rem, 5vw, 2.4rem);
       color: #E8C158; line-height: 1; opacity: 0; animation: ldFadeIn .8s ease .5s forwards;
     }
     .ld-bar {
       position: absolute; left: 0; bottom: 0; height: 2px; width: 0; z-index: 1;
-      background: linear-gradient(90deg, #C9932E, #F0D27A); box-shadow: 0 0 15px rgba(232,193,88,1);
-      transition: width 0.1s linear;
+      background: linear-gradient(90deg, #C9932E, #F0D27A); box-shadow: 0 0 12px rgba(232,193,88,.8);
     }
     .ld-bar::after {
       content: ''; position: absolute; right: -4px; top: 50%; width: 8px; height: 8px; margin-top: -4px;
-      border-radius: 50%; background: #F0D27A; box-shadow: 0 0 20px 6px rgba(240,210,122,0.8);
-      animation: barPulse 1s infinite alternate;
+      border-radius: 50%; background: #F0D27A; box-shadow: 0 0 14px 4px rgba(240,210,122,.7);
     }
-    @keyframes barPulse { from { transform: scale(0.8); } to { transform: scale(1.3); } }
 
     @media (max-height: 700px) { .ld-pill { height: 44px; } .ld-avatar-wrap { margin-bottom: 1.2rem; } }
     @media (prefers-reduced-motion: reduce) {
@@ -291,7 +254,7 @@
     }
 
     /* ==========================================================
-       THE ROPE (Theme Toggle)
+       THE ROPE (Theme Toggle) — moved to the right gutter
        ========================================================== */
     .rope-container {
       position: fixed; top: 0; right: 1.5rem; left: auto; margin-left: 0;
@@ -415,6 +378,7 @@
 
     .hdr__actions { display: flex; align-items: center; gap: .5rem; }
 
+    /* Header theme button */
     .theme-btn {
       display: inline-flex; align-items: center; gap: .5rem;
       padding: .5rem .9rem .5rem .75rem; border-radius: var(--radius-pill);
@@ -429,6 +393,7 @@
     [data-theme="dark"] .theme-btn__icon--sun  { display: none; }
     [data-theme="dark"] .theme-btn__icon--moon { display: block; }
 
+    /* Mobile menu button */
     .menu-btn {
       display: none;
       width: 2.4rem; height: 2.4rem; border-radius: 50%;
@@ -609,9 +574,19 @@
     .foot { padding: 1.9rem 0; background: var(--surface); border-top: 1px solid var(--line); }
     .foot__inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: .78rem; color: var(--muted); }
 
-    /* Reveal */
+    /* Reveal Base */
     .rv { opacity: 0; transform: translateY(20px); transition: opacity .9s var(--e-soft), transform .9s var(--e-soft); }
     body.ready .rv.is-in { opacity: 1; transform: none; }
+
+    /* Sliding Effect for Timeline */
+    .tl-item.rv { transform: translateX(-50px); } /* Slide in from left */
+    .tl-item.rv:nth-child(even) { transform: translateX(50px); } /* Slide in from right */
+    body.ready .tl-item.rv.is-in { opacity: 1; transform: translateX(0); }
+    
+    /* Staggered delay so they don't all appear at once */
+    body.ready .tl-item.rv.is-in:nth-child(1) { transition-delay: 0.1s; }
+    body.ready .tl-item.rv.is-in:nth-child(2) { transition-delay: 0.2s; }
+    body.ready .tl-item.rv.is-in:nth-child(3) { transition-delay: 0.3s; }
 
     @media (max-width: 1000px) {
       .nav { display: none; }
@@ -624,6 +599,10 @@
       .contact__lbl { grid-column: 1 / -1; }
       .contact__val { font-size: 1.05rem; }
       .cursor, .rope-container { display: none !important; }
+      
+      /* Disable slide on mobile to prevent horizontal scroll */
+      .tl-item.rv, .tl-item.rv:nth-child(even) { transform: translateY(20px); }
+      body.ready .tl-item.rv.is-in { transform: none; }
     }
   </style>
 </head>
@@ -631,10 +610,6 @@
 
   <!-- LOADING SCREEN -->
   <div id="loader">
-    <!-- New Particles and Scanline -->
-    <div class="ld-particles" id="ldParticles"></div>
-    <div class="ld-scanline"></div>
-
     <div class="ld-header">Prabhat Bhattarai · Portfolio</div>
 
     <div class="ld-center">
@@ -649,10 +624,10 @@
 
       <div class="ld-pills">
         <div class="ld-pill">Prabhat Bhattarai</div>
-        <div class="ld-pill">Full-Stack Dev</div>
-        <div class="ld-pill">React & FastAPI</div>
-        <div class="ld-pill">UI/UX Design</div>
         <div class="ld-pill">Photography</div>
+        <div class="ld-pill">Web Development</div>
+        <div class="ld-pill">UI/UX Design</div>
+        <div class="ld-pill">Video Editing</div>
         <div class="ld-pill">Kathmandu, NP</div>
       </div>
     </div>
@@ -735,7 +710,7 @@
             </h1>
 
             <p class="hero__lede">
-              I'm <strong>Prabhat Bhattarai</strong> — a Full-Stack Web Developer and BIT undergraduate specializing in scalable React frontends, Python/FastAPI backend services, and containerized cloud deployments. Combines hands-on software engineering with Figma UI/UX system design and commercial visual production to ship fast, accessible, end-to-end web products.
+              I'm <strong>Prabhat Bhattarai</strong> — a professional photographer, web developer &amp; designer. I shoot honest frames and build the digital products that carry them.
             </p>
 
             <div style="display: flex; gap: .75rem; margin-bottom: 2rem; flex-wrap: wrap;">
@@ -745,14 +720,13 @@
             </div>
 
             <div style="display: flex; flex-wrap: wrap; gap: .45rem;">
+              <span class="service__tools span">Portrait</span>
+              <span class="service__tools span">Street</span>
+              <span class="service__tools span">Product</span>
+              <span class="service__tools span">Lightroom</span>
               <span class="service__tools span">React</span>
               <span class="service__tools span">Python</span>
-              <span class="service__tools span">FastAPI</span>
-              <span class="service__tools span">Docker</span>
-              <span class="service__tools span">WordPress</span>
               <span class="service__tools span">Figma</span>
-              <span class="service__tools span">Vercel</span>
-              <span class="service__tools span">Jira</span>
             </div>
           </div>
 
@@ -769,10 +743,10 @@
     <!-- MARQUEE -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee__track" id="marqueeTrack">
-        <span>Full-Stack Dev</span><i>✦</i>
-        <span>UI / UX Design</span><i>✦</i>
-        <span>Cloud Deployments</span><i>✦</i>
         <span>Photography</span><i>✦</i>
+        <span>Web Development</span><i>✦</i>
+        <span>UI / UX Design</span><i>✦</i>
+        <span>Video Editing</span><i>✦</i>
         <span>Kathmandu</span><i>✦</i>
         <span>Light &amp; Form</span><i>✦</i>
       </div>
@@ -793,29 +767,38 @@
             </div>
             <div>
               <span class="service__num">(01)</span>
-              <h3>Full-Stack Engineering</h3>
-              <p>Architect, design, and deploy custom client websites and web applications from initial Figma wireframes and design systems through to production React, JavaScript, and WordPress builds. Implementing semantic HTML5, cross-device responsiveness, and automated Git-based hosting pipelines on Vercel and Cloudflare Pages.</p>
+              <h3>Photography</h3>
+              <p>Professional photography across portrait, street, product and lifestyle. Available for commissioned shoots, brand campaigns and editorial work — shot with a considered eye for light, texture and honest moments.</p>
               <div class="service__tools">
-                <span>React</span><span>JavaScript</span><span>Python</span><span>FastAPI</span><span>Docker</span><span>WordPress</span><span>Cloudflare Pages</span>
+                <span>Portrait</span><span>Street</span><span>Product</span><span>Editorial</span><span>Lightroom</span><span>Capture One</span>
               </div>
             </div>
           </article>
 
           <article class="service rv">
             <span class="service__num">(02)</span>
-            <h3>UI / UX Design</h3>
-            <p>Design systems, wireframing, and interactive prototyping. Combining hands-on software engineering with Figma UI/UX system design to ship fast, accessible, end-to-end web products.</p>
+            <h3>Web Development</h3>
+            <p>Fast, accessible, maintainable websites — from static landing pages to full-stack applications with modern frameworks.</p>
             <div class="service__tools">
-              <span>Figma</span><span>Design Systems</span><span>Prototyping</span><span>Wireframing</span><span>Jira</span>
+              <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React</span><span>FastAPI</span><span>Python</span>
+            </div>
+          </article>
+
+          <article class="service rv">
+            <span class="service__num">(03)</span>
+            <h3>UI / UX Design</h3>
+            <p>Interfaces that feel effortless. Design systems, prototypes and thoughtful user flows — all crafted in Figma.</p>
+            <div class="service__tools">
+              <span>Figma</span><span>Prototyping</span><span>Design Systems</span><span>Wireframing</span>
             </div>
           </article>
 
           <article class="service rv" style="grid-column: 1 / -1;">
-            <span class="service__num">(03)</span>
-            <h3>Photography & Video Production</h3>
-            <p>Produce commissioned portrait, street, product, and editorial photography alongside colour-graded short-form brand videos using Lightroom, Capture One, DaVinci Resolve, and CapCut.</p>
+            <span class="service__num">(04)</span>
+            <h3>Video Editing</h3>
+            <p>Motion, pacing and story. Short-form content, brand films and reels edited with a cinematic eye — colour-graded and sound-designed.</p>
             <div class="service__tools">
-              <span>Lightroom</span><span>Capture One</span><span>DaVinci Resolve</span><span>CapCut</span><span>Video Editing</span>
+              <span>CapCut</span><span>DaVinci Resolve</span><span>Motion</span><span>Sound Design</span><span>Colour Grading</span>
             </div>
           </article>
         </div>
@@ -840,48 +823,58 @@
             <span class="pitem__num">01</span>
             <div>
               <h4>Sathi AI</h4>
-              <p>Architected a full-stack AI assistant integrating a FastAPI backend with Google's Gemini API to deliver real-time streaming responses, structured Markdown rendering, persistent chat history, and a voice-ready interface. Containerized the application environment with Docker for reproducible local development and streamlined cloud deployment.</p>
+              <p>A full-stack AI assistant built with FastAPI and Google's Gemini API — streaming responses, markdown rendering, chat history and a voice-ready UI.</p>
               <div class="pitem__tags"><span>Python</span><span>FastAPI</span><span>Gemini API</span><span>Docker</span></div>
             </div>
             <span class="pitem__go">↗</span>
           </a>
 
-          <a href="https://strapwear.vercel.app/" target="_blank" rel="noopener" class="pitem rv">
+          <a href="https://chiya-san.vercel.app/" target="_blank" rel="noopener" class="pitem rv">
             <span class="pitem__num">02</span>
             <div>
-              <h4>Strapwear</h4>
-              <p>Developed a responsive React storefront featuring modular product grids, dynamic category filtering, and a distraction-free checkout flow deployed via Vercel.</p>
-              <div class="pitem__tags"><span>React</span><span>JavaScript</span><span>Vercel</span><span>UI/UX</span></div>
-            </div>
-            <span class="pitem__go">↗</span>
-          </a>
-
-          <a href="https://chiya-san.vercel.app/" target="_blank" rel="noopener" class="pitem rv">
-            <span class="pitem__num">03</span>
-            <div>
               <h4>Chiya SAN</h4>
-              <p>Engineered a mobile-first web platform presenting curated menu offerings, live cultural events, and brand storytelling with continuous Git-to-Vercel deployment.</p>
-              <div class="pitem__tags"><span>React</span><span>Responsive CSS</span><span>Vercel</span></div>
+              <p>A cultural hub for Nepal's tea tradition — curated menu, live events and a warm, considered browsing experience.</p>
+              <div class="pitem__tags"><span>React</span><span>Vercel</span><span>UI/UX</span></div>
             </div>
             <span class="pitem__go">↗</span>
           </a>
 
           <a href="https://prabhatbhattarai-dev.github.io" target="_blank" rel="noopener" class="pitem rv">
-            <span class="pitem__num">04</span>
+            <span class="pitem__num">03</span>
             <div>
-              <h4>Personal Engineering & Creative Portfolio</h4>
-              <p>Built and deployed a fast, zero-framework portfolio showcasing full-stack software projects, UI/UX case studies, and visual media across Cloudflare Pages and GitHub Pages.</p>
-              <div class="pitem__tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Cloudflare Pages</span></div>
+              <h4>Personal Portfolio</h4>
+              <p>An interactive portfolio showcasing development and video editing projects — hosted on GitHub Pages and Cloudflare.</p>
+              <div class="pitem__tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>GitHub Pages</span></div>
             </div>
             <span class="pitem__go">↗</span>
           </a>
 
-          <a href="https://hamro-map.vercel.app/" target="_blank" rel="noopener" class="pitem rv">
+          <a href="https://strapwear.vercel.app/" target="_blank" rel="noopener" class="pitem rv">
+            <span class="pitem__num">04</span>
+            <div>
+              <h4>Strapwear</h4>
+              <p>A modern e-commerce storefront for straps and accessories — clean product grids, filtering and a smooth, distraction-free shopping flow.</p>
+              <div class="pitem__tags"><span>React</span><span>Vercel</span><span>E-commerce</span></div>
+            </div>
+            <span class="pitem__go">↗</span>
+          </a>
+
+          <a href="https://kathmandu-lens.vercel.app" target="_blank" rel="noopener" class="pitem rv">
             <span class="pitem__num">05</span>
             <div>
               <h4>Hamro Map</h4>
-              <p>An interactive street photography map of Kathmandu. Built with React and Leaflet, it pins exact shooting locations, camera settings, and the stories behind the photos.</p>
+              <p>An interactive street photography and heritage map of Nepal. Built with React and Leaflet, it pins exact locations, historical facts, and camera settings.</p>
               <div class="pitem__tags"><span>React</span><span>Leaflet</span><span>UI/UX</span><span>Vercel</span></div>
+            </div>
+            <span class="pitem__go">↗</span>
+          </a>
+
+          <a href="https://prabhatbhattarai.info.np/pranishstore/" target="_blank" rel="noopener" class="pitem rv">
+            <span class="pitem__num">06</span>
+            <div>
+              <h4>Pranish Store</h4>
+              <p>A modern, high-performance e-commerce platform designed for a seamless shopping experience. Features clean product grids, intuitive navigation, and a fully responsive checkout flow.</p>
+              <div class="pitem__tags"><span>React</span><span>E-commerce</span><span>UI/UX</span><span>Web Dev</span></div>
             </div>
             <span class="pitem__go">↗</span>
           </a>
@@ -899,38 +892,29 @@
 
         <div class="timeline">
           <div class="tl-item rv">
-            <div class="tl-when">Aug 2023 — Present</div>
-            <div class="tl-body">
-              <h4>Full-Stack Web Developer & UI/UX Designer</h4>
-              <div class="tl-where">Freelance (Remote, Nepal)</div>
-              <p>Architect, design, and deploy custom client websites and web applications from initial Figma wireframes and design systems through to production React, JavaScript, and WordPress builds. Implement semantic HTML5, cross-device responsiveness, and automated Git-based hosting pipelines on Vercel and Cloudflare Pages to ensure reliable, maintainable client handoffs.</p>
-            </div>
-          </div>
-
-          <div class="tl-item rv">
-            <div class="tl-when">Nov 2022 — Present</div>
-            <div class="tl-body">
-              <h4>Independent Photographer & Video Editor</h4>
-              <div class="tl-where">Freelance (Kathmandu, Nepal)</div>
-              <p>Produce commissioned portrait, street, product, and editorial photography alongside colour-graded short-form brand videos using Lightroom, Capture One, DaVinci Resolve, and CapCut.</p>
-            </div>
-          </div>
-
-          <div class="tl-item rv">
             <div class="tl-when">2025 — Present</div>
             <div class="tl-body">
-              <h4>Bachelor of Information Technology (BIT)</h4>
-              <div class="tl-where">Janamaitri Multiple Campus, Kuleswor, Kathmandu</div>
-              <p>Present (2nd Semester) · Core Coursework: Data Structures, Programming Fundamentals, Web & Software Development.</p>
+              <h4>Bachelor of Information Technology</h4>
+              <div class="tl-where">Janamaitri Multiple Campus · Kuleswor, Kathmandu</div>
+              <p>Core computing principles, programming foundations, data structures and practical software modules. Currently in second semester.</p>
+            </div>
+          </div>
+
+          <div class="tl-item rv">
+            <div class="tl-when">2023 — Present</div>
+            <div class="tl-body">
+              <h4>Independent Photographer</h4>
+              <div class="tl-where">Freelance · Kathmandu, Nepal</div>
+              <p>Commissioned work across portrait, street and product photography. Building a personal archive of the valley and beyond — light, texture and the honest moments in between.</p>
             </div>
           </div>
 
           <div class="tl-item rv">
             <div class="tl-when">2023 — 2025</div>
             <div class="tl-body">
-              <h4>High School Diploma (Computer Science in Management)</h4>
-              <div class="tl-where">Cardinal International Boarding High School, Kathmandu</div>
-              <p>A strong academic foundation in computer science and management — developing analytical thinking and problem-solving skills.</p>
+              <h4>High School Diploma</h4>
+              <div class="tl-where">Cardinal International Boarding High School · Kathmandu</div>
+              <p>A strong academic foundation in physical science and mathematics — developing analytical thinking and problem-solving skills.</p>
             </div>
           </div>
         </div>
@@ -951,7 +935,7 @@
             <h3 style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: .5rem;">Prabhat Bhattarai — IT Resume</h3>
             <div style="font-size: .85rem; color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 1rem;">PDF Document</div>
             <p style="font-size: .95rem; color: var(--muted); max-width: 50ch; margin-bottom: 1.5rem; line-height: 1.6;">
-              Get a detailed overview of my technical skills, software engineering experience, education, and creative background. Feel free to view it in your browser or download a copy for your records.
+              Get a detailed overview of my education, technical skills, and experience in web development, design, and photography. Feel free to view it in your browser or download a copy for your records.
             </p>
             <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
               <a href="Prabhat_Bhattarai_Resume_IT.pdf" target="_blank" rel="noopener" class="btn btn--accent">View Resume</a>
@@ -975,27 +959,14 @@
           <h2 class="section__title">Proof of <em>learning.</em></h2>
         </div>
 
-        <div style="display: flex; flex-direction: column; gap: 1rem;">
-          <a href="https://coursera.org/verify/3MAW4BCY97HU" target="_blank" rel="noopener" class="cert rv">
-            <img src="jira.jpg" alt="Coursera Jira Certificate">
-            <div>
-              <h4>Get Started with Jira</h4>
-              <div class="cert__meta">Coursera · Issued Sep 2026 · Credential ID: 3MAW4BCY97HU</div>
-              <span class="cert__link">Verify credential</span>
-            </div>
-          </a>
-
-          <a href="https://coursera.org/verify/JB6QKB2GZLXB" target="_blank" rel="noopener" class="cert rv">
-            <div style="width: 105px; height: 105px; background: var(--bg-2); border-radius: var(--radius-control); border: 1px solid var(--line); display: grid; place-items: center; color: var(--accent); flex-shrink: 0;">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15l-2 5l2-2l2 2l-2-5z"/><circle cx="12" cy="10" r="6"/></svg>
-            </div>
-            <div>
-              <h4>Business Analysis & Process Management</h4>
-              <div class="cert__meta">Coursera · Issued Sep 2026 · Credential ID: JB6QKB2GZLXB</div>
-              <span class="cert__link">Verify credential</span>
-            </div>
-          </a>
-        </div>
+        <a href="https://coursera.org/verify/3MAW4BCY97HU" target="_blank" rel="noopener" class="cert rv">
+          <img src="jira.jpg" alt="Coursera Jira Certificate">
+          <div>
+            <h4>Get Started with Jira</h4>
+            <div class="cert__meta">Coursera · Issued Sep 2026</div>
+            <span class="cert__link">Verify credential</span>
+          </div>
+        </a>
       </div>
     </section>
 
@@ -1008,11 +979,11 @@
         </div>
 
         <p class="rv" style="font-family: var(--font-serif); font-size: clamp(2.1rem, 4.6vw, 3.6rem); line-height: 1.06; max-width: 22ch; margin-bottom: 1.35rem;">
-          Have a project <em>in mind?</em><br>
+          Have a shoot or a project <em>in mind?</em><br>
           Let's make something worth keeping.
         </p>
         <p class="rv" style="font-size: .98rem; color: var(--muted); max-width: 48ch; margin-bottom: 2.5rem;">
-          Available for full-stack web development, UI/UX design, photography commissions, and video editing. I reply within a few hours.
+          Available for photography commissions, freelance web projects, video editing and short-term collaborations. I reply within a few hours.
         </p>
 
         <div class="contact__list rv">
@@ -1021,14 +992,14 @@
             <span class="contact__val">prabhatbhattarai456@gmail.com</span>
             <span class="pitem__go">↗</span>
           </a>
-          <a class="contact__row" href="https://www.linkedin.com/in/prabhat-bhattarai" target="_blank" rel="noopener">
+          <a class="contact__row" href="https://www.linkedin.com/in/prabhat-bhattarai-b45b7b378" target="_blank" rel="noopener">
             <span class="contact__lbl">LinkedIn</span>
-            <span class="contact__val">linkedin.com/in/prabhat-bhattarai</span>
+            <span class="contact__val">prabhat-bhattarai</span>
             <span class="pitem__go">↗</span>
           </a>
           <a class="contact__row" href="https://github.com/prabhatbhattarai-dev" target="_blank" rel="noopener">
             <span class="contact__lbl">GitHub</span>
-            <span class="contact__val">github.com/prabhatbhattarai-dev</span>
+            <span class="contact__val">@prabhatbhattarai-dev</span>
             <span class="pitem__go">↗</span>
           </a>
         </div>
@@ -1049,26 +1020,12 @@
     document.getElementById('year').textContent = new Date().getFullYear();
 
     // ==========================================
-    // 1. ENHANCED LOADING SCREEN LOGIC
+    // 1. LOADING SCREEN LOGIC
     // ==========================================
     const loader = document.getElementById('loader');
     const counterEl = document.getElementById('ldCounter');
     const barEl = document.getElementById('ldBar');
     const statusEl = document.getElementById('ldStatus');
-    const particlesContainer = document.getElementById('ldParticles');
-
-    // Generate floating particles
-    for (let i = 0; i < 35; i++) {
-      const p = document.createElement('div');
-      p.classList.add('particle');
-      const size = Math.random() * 4 + 1; // 1px to 5px
-      p.style.width = `${size}px`;
-      p.style.height = `${size}px`;
-      p.style.left = `${Math.random() * 100}%`;
-      p.style.animationDuration = `${Math.random() * 3 + 2}s`; // 2s to 5s
-      p.style.animationDelay = `${Math.random() * 2}s`;
-      particlesContainer.appendChild(p);
-    }
 
     const stages = [
       [0,   'Loading the frames'],
@@ -1078,7 +1035,6 @@
       [100, 'Ready']
     ];
     let stage = -1;
-    let lastP = -1;
     const DURATION = 2800;
     const startAt = performance.now() + 400;
     const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -1097,18 +1053,9 @@
     function loaderFrame(now) {
       const t = Math.min(Math.max((now - startAt) / DURATION, 0), 1);
       const p = Math.round(ease(t) * 100);
-      
       counterEl.textContent = String(p).padStart(3, '0');
       barEl.style.width = p + '%';
       setStage(p);
-
-      // Add pop animation to counter when number changes
-      if (p !== lastP) {
-        counterEl.classList.remove('pop');
-        void counterEl.offsetWidth;
-        counterEl.classList.add('pop');
-        lastP = p;
-      }
 
       if (t < 1) { requestAnimationFrame(loaderFrame); return; }
 
@@ -1186,6 +1133,7 @@
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!document.startViewTransition || reduce) { applyTheme(); return; }
 
+      // Find the knob position so the reveal radiates from the rope
       const knob = document.querySelector('.rope-knob');
       let originX = window.innerWidth / 2;
       let originY = 0;
