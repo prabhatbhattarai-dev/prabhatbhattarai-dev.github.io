@@ -71,18 +71,34 @@
        RESET
        ========================================================== */
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; font-size: 16px; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+      touch-action: manipulation;
+    }
     body {
       font-family: var(--font);
       background: var(--bg);
       color: var(--fg);
       line-height: 1.55;
       overflow-x: clip;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
       transition: background 0.45s var(--e-soft), color 0.45s var(--e-soft);
     }
     body.locked { overflow: hidden; }
     a { color: inherit; text-decoration: none; }
-    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
     ul { list-style: none; }
     img { display: block; max-width: 100%; }
     ::selection { background: var(--accent); color: var(--accent-ink); }
@@ -672,8 +688,19 @@
       box-shadow: inset -2px -2px 4px rgba(0,0,0,.3), 0 8px 18px rgba(201,147,46,.5);
     }
 
+    /* Clean view transition base */
     ::view-transition-old(root),
-    ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+
+    /* Prevent CSS transitions from fighting ViewTransition snapshots */
+    html.vt-running body,
+    html.vt-running .hdr,
+    html.vt-running .theme-btn {
+      transition: none !important;
+    }
 
     @media (prefers-reduced-motion: reduce) {
       .rope-swing { animation: none !important; }
@@ -737,25 +764,62 @@
 
     .hdr__actions { display: flex; align-items: center; gap: .5rem; }
 
+    /* Header theme button */
     .theme-btn {
-      display: inline-flex; align-items: center; gap: .5rem;
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
       padding: .5rem .9rem .5rem .75rem; border-radius: var(--radius-pill);
       border: 1px solid var(--line); background: var(--surface);
-      font-size: .8rem; font-weight: 600; transition: all .3s var(--e-soft);
+      font-size: .8rem; font-weight: 600;
+      position: relative;
+      z-index: 2;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: background .25s var(--e-soft), color .25s var(--e-soft), border-color .25s var(--e-soft), transform .15s ease;
     }
-    .theme-btn svg { width: 1rem; height: 1rem; flex-shrink: 0; transition: transform .4s var(--e-soft); }
-    .theme-btn:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); transform: translateY(-1px); }
-    .theme-btn:hover svg { transform: rotate(30deg); }
+    .theme-btn svg {
+      width: 1rem; height: 1rem; flex-shrink: 0; pointer-events: none;
+      transition: transform .4s var(--e-soft);
+    }
+    .theme-btn.is-spinning svg {
+      animation: themeIconPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes themeIconPop {
+      0% { transform: rotate(-90deg) scale(0.5); opacity: 0.5; }
+      60% { transform: rotate(15deg) scale(1.15); opacity: 1; }
+      100% { transform: rotate(0deg) scale(1); }
+    }
     .theme-btn__icon--sun  { display: block; }
     .theme-btn__icon--moon { display: none; }
     [data-theme="dark"] .theme-btn__icon--sun  { display: none; }
     [data-theme="dark"] .theme-btn__icon--moon { display: block; }
 
+    /* Active press feedback for touch */
+    .theme-btn:active {
+      transform: scale(0.93);
+    }
+
+    /* Only apply hover transforms on real hover devices (prevents mobile double-tap bug) */
+    @media (hover: hover) and (pointer: fine) {
+      .theme-btn:hover {
+        background: var(--accent);
+        color: var(--accent-ink);
+        border-color: var(--accent);
+        transform: translateY(-1px);
+      }
+      .theme-btn:hover svg {
+        transform: rotate(30deg);
+      }
+    }
+
+    /* Mobile menu button */
     .menu-btn {
       display: none;
       width: 2.4rem; height: 2.4rem; border-radius: 50%;
       border: 1px solid var(--line); background: var(--surface);
       position: relative; flex-shrink: 0;
+      touch-action: manipulation;
     }
     .menu-btn span {
       position: absolute; left: 50%; width: 1.05rem; height: 1.5px;
@@ -789,6 +853,7 @@
     .btn {
       display: inline-flex; align-items: center; gap: .55rem; border-radius: var(--radius-pill);
       font-size: .9rem; font-weight: 500; padding: .75rem 1.5rem; transition: all .35s var(--e-soft);
+      touch-action: manipulation;
     }
     .btn--accent {
       background: var(--accent); color: var(--accent-ink); font-weight: 600;
@@ -802,7 +867,12 @@
     @media (max-width: 850px) { 
       .hdr__cta { display: none; } 
       .theme-btn__label { display: none; } 
-      .theme-btn { padding: .55rem; border-radius: 50%; } 
+      .theme-btn { 
+        padding: .55rem; 
+        border-radius: 50%; 
+        min-width: 2.4rem;
+        min-height: 2.4rem;
+      } 
     }
     @media (max-width: 1000px) { .menu-btn { display: inline-flex; align-items: center; justify-content: center; } }
 
@@ -1089,7 +1159,7 @@
       </nav>
 
       <div class="hdr__actions">
-        <button class="theme-btn" id="themeToggle" aria-label="Switch theme">
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Switch theme">
           <svg class="theme-btn__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
           <svg class="theme-btn__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <span class="theme-btn__label">Dark</span>
@@ -1097,7 +1167,7 @@
         
         <a href="Prabhat_Bhattarai_Resume_IT.pdf" target="_blank" rel="noopener" class="btn btn--ghost hdr__cta" style="margin-right: 0.5rem;">Resume</a>
         
-        <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
           <span></span><span></span><span></span>
         </button>
         <a href="#contact" class="btn btn--accent hdr__cta">Hire me</a>
@@ -1391,7 +1461,7 @@
           </a>
         </div>
 
-        <button class="copy-btn rv anim-zoom" id="copyEmail">Copy email</button>
+        <button type="button" class="copy-btn rv anim-zoom" id="copyEmail">Copy email</button>
       </div>
     </section>
   </main>
@@ -1520,12 +1590,14 @@
     requestAnimationFrame(loaderFrame);
 
     // ==========================================
-    // 2. PULL ROPE THEME TOGGLE (right gutter)
+    // 2. THEME TOGGLE (SINGLE-TAP ON MOBILE + SMOOTH REVEAL)
     // ==========================================
     const rope = document.getElementById('rope');
     const ropeLine = document.getElementById('ropeLine');
     const ropeSwing = document.getElementById('ropeSwing');
     const root = document.documentElement;
+    const themeBtn = document.getElementById('themeToggle');
+    let isThemeTransitioning = false;
 
     let isDragging = false, startX = 0, startY = 0, currentX = 0, currentY = 0;
     const threshold = 100;
@@ -1578,36 +1650,80 @@
       root.setAttribute('data-theme', newTheme);
       const meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute('content', newTheme === 'dark' ? '#0E0D0C' : '#FBF6EC');
+      if (themeBtn) {
+        const label = themeBtn.querySelector('.theme-btn__label');
+        if (label) label.textContent = newTheme === 'dark' ? 'Light' : 'Dark';
+      }
+    }
+
+    function getThemeOrigin() {
+      const knob = document.querySelector('.rope-knob');
+      const ropeWrap = document.getElementById('rope');
+      const isRopeVisible = ropeWrap && getComputedStyle(ropeWrap).display !== 'none' && knob && knob.getBoundingClientRect().width > 0;
+      const target = isRopeVisible ? knob : themeBtn;
+      if (target) {
+        const r = target.getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+      }
+      return { x: window.innerWidth - 44, y: 44 };
     }
 
     function toggleTheme() {
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!document.startViewTransition || reduce) { applyTheme(); return; }
+      if (isThemeTransitioning) return;
 
-      const knob = document.querySelector('.rope-knob');
-      let originX = window.innerWidth / 2;
-      let originY = 0;
-      if (knob) {
-        const r = knob.getBoundingClientRect();
-        originX = r.left + r.width / 2;
-        originY = r.top + r.height / 2;
+      if (themeBtn) {
+        themeBtn.classList.remove('is-spinning');
+        void themeBtn.offsetWidth;
+        themeBtn.classList.add('is-spinning');
       }
+
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!document.startViewTransition || reduce) {
+        applyTheme();
+        return;
+      }
+
+      isThemeTransitioning = true;
+      const { x: originX, y: originY } = getThemeOrigin();
       const radius = Math.hypot(
         Math.max(originX, window.innerWidth - originX),
         Math.max(originY, window.innerHeight - originY)
       );
 
-      const vt = document.startViewTransition(applyTheme);
+      root.classList.add('vt-running');
+
+      const vt = document.startViewTransition(() => {
+        applyTheme();
+      });
+
       vt.ready.then(() => {
         root.animate(
-          { clipPath: [`circle(0px at ${originX}px ${originY}px)`, `circle(${radius}px at ${originX}px ${originY}px)`] },
-          { duration: 800, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', pseudoElement: '::view-transition-new(root)' }
+          {
+            clipPath: [
+              `circle(0px at ${originX}px ${originY}px)`,
+              `circle(${radius}px at ${originX}px ${originY}px)`
+            ]
+          },
+          {
+            duration: 650,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            pseudoElement: '::view-transition-new(root)'
+          }
         );
+      }).catch(() => {});
+
+      vt.finished.finally(() => {
+        root.classList.remove('vt-running');
+        isThemeTransitioning = false;
       });
     }
 
-    const themeBtn = document.getElementById('themeToggle');
-    if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+    if (themeBtn) {
+      themeBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        toggleTheme();
+      });
+    }
 
     // ==========================================
     // 3. MOBILE NAV
