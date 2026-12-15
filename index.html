@@ -96,160 +96,456 @@
     }
 
     /* ==========================================================
-       LOADING SCREEN
+       LOADING SCREEN — CINEMATIC APERTURE & HUD
        ========================================================== */
     #loader {
       position: fixed; inset: 0; z-index: 9999;
-      background: #0E0D0C; color: #FBF6EC;
+      background: #0A0908; color: #FBF6EC;
       display: flex; flex-direction: column; justify-content: space-between;
-      padding: 2rem; overflow: hidden;
-      transition: transform 1.1s cubic-bezier(0.76, 0, 0.24, 1),
-                  border-radius 1.1s cubic-bezier(0.76, 0, 0.24, 1),
-                  visibility 0s linear 1.1s;
-      will-change: transform;
+      padding: clamp(1.25rem, 3vw, 2.25rem);
+      overflow: hidden;
+      perspective: 1400px;
+      transition:
+        transform 1.05s cubic-bezier(0.76, 0, 0.24, 1),
+        border-radius 1.05s cubic-bezier(0.76, 0, 0.24, 1),
+        opacity 0.75s ease,
+        visibility 0s linear 1.05s;
+      will-change: transform, border-radius;
     }
     #loader.exit {
-      transform: translateY(-100%);
-      border-radius: 0 0 50% 50% / 0 0 8vw 8vw;
-      visibility: hidden; pointer-events: none;
+      transform: translateY(-102%) scale(1.01);
+      border-radius: 0 0 50% 50% / 0 0 11vw 11vw;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
     }
 
+    /* Layer 1: Vignette + center ambient glow */
     #loader::before {
-      content: ''; position: absolute; pointer-events: none;
-      width: 70vmax; height: 70vmax; left: 50%; top: 50%; margin: -35vmax 0 0 -35vmax;
-      background: radial-gradient(circle, rgba(201,147,46,.24) 0%, rgba(201,147,46,.08) 35%, transparent 65%);
-      animation: ldGlow 6s ease-in-out infinite alternate;
-    }
-    @keyframes ldGlow {
-      from { transform: translate(-12%, -8%) scale(.9); }
-      to   { transform: translate(12%, 10%) scale(1.15); }
+      content: '';
+      position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(201, 147, 46, 0.18) 0%, rgba(201, 147, 46, 0.05) 36%, transparent 68%),
+        radial-gradient(circle at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.72) 100%);
     }
 
+    /* Layer 2: Subtle moving architectural grid */
+    .ld-bg-grid {
+      position: absolute; inset: -10%;
+      z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(232, 193, 88, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(232, 193, 88, 0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(circle at 50% 48%, black 15%, transparent 72%);
+      -webkit-mask-image: radial-gradient(circle at 50% 48%, black 15%, transparent 72%);
+      animation: ldGridDrift 14s linear infinite;
+    }
+    @keyframes ldGridDrift {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(56px, 56px, 0); }
+    }
+
+    /* Layer 3: Drifting warm orbs */
+    .ld-orbs {
+      position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+    }
+    .ld-orbs span {
+      position: absolute; border-radius: 50%; filter: blur(85px); will-change: transform, opacity;
+    }
+    .ld-orbs span:nth-child(1) {
+      width: 340px; height: 340px; background: rgba(201, 147, 46, 0.35);
+      top: -5%; left: 12%;
+      animation: ldOrbA 7s ease-in-out infinite alternate;
+    }
+    .ld-orbs span:nth-child(2) {
+      width: 400px; height: 400px; background: rgba(232, 193, 88, 0.22);
+      bottom: -10%; right: 8%;
+      animation: ldOrbB 9s ease-in-out infinite alternate;
+    }
+    .ld-orbs span:nth-child(3) {
+      width: 240px; height: 240px; background: rgba(139, 115, 85, 0.3);
+      top: 38%; left: 58%;
+      animation: ldOrbC 6s ease-in-out infinite alternate;
+    }
+    @keyframes ldOrbA {
+      from { transform: translate(-30px, -20px) scale(0.9); opacity: 0.4; }
+      to   { transform: translate(45px, 35px) scale(1.18); opacity: 0.75; }
+    }
+    @keyframes ldOrbB {
+      from { transform: translate(25px, 25px) scale(1.1); opacity: 0.35; }
+      to   { transform: translate(-35px, -35px) scale(0.85); opacity: 0.7; }
+    }
+    @keyframes ldOrbC {
+      from { transform: translate(0, 0) scale(0.95); opacity: 0.3; }
+      to   { transform: translate(-25px, 20px) scale(1.25); opacity: 0.6; }
+    }
+
+    /* Layer 4: Vertical laser scanline */
+    .ld-scanline {
+      position: absolute; left: 0; right: 0; top: 0; height: 2px;
+      z-index: 1; pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(232, 193, 88, 0.85), transparent);
+      box-shadow: 0 0 24px 2px rgba(232, 193, 88, 0.55);
+      animation: ldScanline 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    @keyframes ldScanline {
+      0% { top: -4%; opacity: 0; }
+      12% { opacity: 0.8; }
+      88% { opacity: 0.8; }
+      100% { top: 104%; opacity: 0; }
+    }
+
+    /* Layer 5: Viewfinder corner brackets */
+    .ld-corner {
+      position: absolute; width: 24px; height: 24px; z-index: 3; pointer-events: none;
+      border-color: rgba(232, 193, 88, 0.55); border-style: solid; border-width: 0;
+      transition: all 0.8s var(--e-soft);
+    }
+    .ld-corner--tl { top: 1.25rem; left: 1.25rem; border-top-width: 2px; border-left-width: 2px; }
+    .ld-corner--tr { top: 1.25rem; right: 1.25rem; border-top-width: 2px; border-right-width: 2px; }
+    .ld-corner--bl { bottom: 1.25rem; left: 1.25rem; border-bottom-width: 2px; border-left-width: 2px; }
+    .ld-corner--br { bottom: 1.25rem; right: 1.25rem; border-bottom-width: 2px; border-right-width: 2px; }
+    #loader.exit .ld-corner { opacity: 0; transform: scale(0.7); }
+
+    /* Top HUD Header */
     .ld-header {
-      position: relative; z-index: 1; display: flex; align-items: center; gap: .6rem;
-      font-size: .9rem; font-weight: 500; letter-spacing: .05em;
-      opacity: 0; animation: ldFadeDown .8s var(--e-soft) .1s forwards;
+      position: relative; z-index: 4;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: #E8C158;
+      opacity: 0;
+      animation: ldFadeDown 0.8s var(--e-soft) 0.15s forwards;
+      transition: opacity 0.45s ease, transform 0.65s var(--e-soft);
     }
-    .ld-header::before {
-      content: ''; width: .5rem; height: .5rem; border-radius: 50%; background: #E8C158;
-      animation: ldBlink 1.2s ease-in-out infinite;
+    .ld-header__brand {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: linear-gradient(90deg, #FBF6EC 0%, #E8C158 45%, #FBF6EC 90%);
+      background-size: 200% auto;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: ldTextShine 3.2s linear infinite;
+      font-weight: 700;
     }
-    @keyframes ldFadeDown { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
-    @keyframes ldBlink { 0%, 100% { opacity: .3; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.2); } }
-    @keyframes ldFadeIn { to { opacity: 1; } }
+    .ld-rec-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #E8C158;
+      box-shadow: 0 0 12px #E8C158;
+      animation: ldRecBlink 1s ease-in-out infinite;
+    }
+    @keyframes ldRecBlink {
+      0%, 100% { opacity: 0.35; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+    .ld-header__coords {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      color: rgba(251, 246, 236, 0.55);
+    }
+    .ld-header__coords i {
+      font-style: normal; color: #E8C158; opacity: 0.85;
+    }
+    @keyframes ldTextShine { to { background-position: 200% center; } }
+    @keyframes ldFadeDown { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
 
+    /* Center Stage */
     .ld-center {
-      position: relative; z-index: 1;
+      position: relative; z-index: 4;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      margin: auto 0; width: 100%; max-width: 400px; align-self: center;
-      transition: opacity .5s ease, transform .8s var(--e-soft);
+      margin: auto 0; width: 100%; max-width: 420px; align-self: center;
+      transition: opacity 0.5s ease, transform 0.8s var(--e-soft);
     }
     #loader.exit .ld-center,
-    #loader.exit .ld-footer { opacity: 0; transform: translateY(-24px); }
+    #loader.exit .ld-footer,
+    #loader.exit .ld-header,
+    #loader.exit .ld-bg-grid,
+    #loader.exit .ld-orbs {
+      opacity: 0;
+      transform: translateY(-28px) scale(0.96);
+    }
 
+    /* Avatar & Aperture Rig */
     .ld-avatar-wrap {
-      position: relative; width: 110px; height: 110px; margin-bottom: 2rem;
+      position: relative; width: 136px; height: 136px; margin-bottom: 2.1rem;
       display: grid; place-items: center;
-      animation: ldPop .9s var(--e-bounce) .1s both;
+      animation: ldAvatarEnter 1s var(--e-bounce) 0.15s both;
     }
-    @keyframes ldPop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
-    .ld-ring {
-      position: absolute; inset: 0; border-radius: 50%;
-      background: conic-gradient(from 0deg, transparent 0 55%, #E8C158 100%);
-      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
-              mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
-      animation: ldSpin 1.4s linear infinite;
+    @keyframes ldAvatarEnter {
+      0% { opacity: 0; transform: scale(0.25) rotate(-35deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
     }
-    @keyframes ldSpin { to { transform: rotate(360deg); } }
-    .ld-pulse {
-      position: absolute; inset: 10px; border-radius: 50%; border: 1px solid #C9932E; opacity: 0;
-      animation: ldPulse 2.4s ease-out infinite;
-    }
-    .ld-pulse--2 { animation-delay: 1.2s; }
-    @keyframes ldPulse { 0% { opacity: .7; transform: scale(1); } 100% { opacity: 0; transform: scale(1.7); } }
 
+    /* SVG Aperture / Tick Ring */
+    .ld-aperture-svg {
+      position: absolute; inset: -18px; width: calc(100% + 36px); height: calc(100% + 36px);
+      pointer-events: none; z-index: 1;
+      animation: ldSpinSlow 22s linear infinite;
+    }
+    @keyframes ldSpinSlow { to { transform: rotate(360deg); } }
+
+    .ld-aperture-blades {
+      position: absolute; inset: -4px; width: calc(100% + 8px); height: calc(100% + 8px);
+      pointer-events: none; z-index: 2;
+      animation: ldSpinReverse 9s linear infinite;
+    }
+    @keyframes ldSpinReverse { to { transform: rotate(-360deg); } }
+
+    /* Breathing golden aura */
+    .ld-avatar-wrap::after {
+      content: ''; position: absolute; inset: -22px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(232, 193, 88, 0.28) 0%, transparent 70%);
+      animation: ldBreathe 2.4s ease-in-out infinite alternate;
+      pointer-events: none; z-index: 0;
+    }
+    @keyframes ldBreathe {
+      from { transform: scale(0.85); opacity: 0.45; }
+      to   { transform: scale(1.2); opacity: 0.95; }
+    }
+
+    /* Primary conic spinner ring */
+    .ld-ring {
+      position: absolute; inset: 0; border-radius: 50%; z-index: 3;
+      background: conic-gradient(from 0deg, transparent 0 48%, #E8C158 82%, #FBF6EC 100%);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3.5px), #000 calc(100% - 2.5px));
+              mask: radial-gradient(farthest-side, transparent calc(100% - 3.5px), #000 calc(100% - 2.5px));
+      animation: ldSpinFast 1.25s linear infinite;
+    }
+    .ld-ring--reverse {
+      position: absolute; inset: 7px; border-radius: 50%; z-index: 3;
+      background: conic-gradient(from 180deg, transparent 0 58%, rgba(232, 193, 88, 0.8) 100%);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+              mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+      animation: ldSpinFastReverse 2s linear infinite;
+    }
+    @keyframes ldSpinFast { to { transform: rotate(360deg); } }
+    @keyframes ldSpinFastReverse { to { transform: rotate(-360deg); } }
+
+    /* Expanding pulse rings */
+    .ld-pulse {
+      position: absolute; inset: 12px; border-radius: 50%; z-index: 2;
+      border: 1px solid rgba(232, 193, 88, 0.7); opacity: 0;
+      animation: ldPulseRing 2.2s ease-out infinite;
+    }
+    .ld-pulse--2 { animation-delay: 1.1s; }
+    @keyframes ldPulseRing {
+      0% { opacity: 0.85; transform: scale(0.92); }
+      100% { opacity: 0; transform: scale(1.68); }
+    }
+
+    /* Avatar image container */
     .ld-avatar {
-      width: 84px; height: 84px; border-radius: 50%; overflow: hidden;
-      background: #1C1C1C; display: grid; place-items: center;
-      box-shadow: 0 10px 20px rgba(0,0,0,0.4); position: relative;
+      position: relative; width: 88px; height: 88px; border-radius: 50%; overflow: hidden;
+      background: #181512; display: grid; place-items: center; z-index: 4;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65), 0 0 0 2px rgba(232, 193, 88, 0.45);
+      animation: ldAvatarFloat 3s ease-in-out infinite alternate;
+    }
+    @keyframes ldAvatarFloat {
+      from { transform: translateY(-2px); }
+      to   { transform: translateY(3px); }
     }
     .ld-avatar::before {
-      content: 'PB'; color: #C9932E; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 2rem; position: absolute;
+      content: 'PB'; color: #C9932E; font-family: var(--font-serif); font-style: italic;
+      font-size: 2.1rem; position: absolute; z-index: 0;
     }
-    .ld-avatar img { width: 100%; height: 100%; object-fit: cover; z-index: 1; position: relative; }
+    .ld-avatar img {
+      width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 1;
+      animation: ldKenBurns 6s ease-in-out infinite alternate;
+    }
+    @keyframes ldKenBurns {
+      from { transform: scale(1) translate(0, 0); }
+      to   { transform: scale(1.13) translate(-2px, 2px); }
+    }
 
-    .ld-pills { display: flex; flex-direction: column; gap: 0.5rem; width: 100%; counter-reset: pill; }
+    /* 6 Skill Pills with synchronized active states */
+    .ld-pills {
+      position: relative; display: flex; flex-direction: column; gap: 0.52rem;
+      width: 100%; counter-reset: pill; border-radius: var(--radius-card);
+    }
+    .ld-pills::after {
+      content: ''; position: absolute; inset: -4px; pointer-events: none; z-index: 5;
+      background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.14) 50%, transparent 62%);
+      transform: translateX(-110%);
+      animation: ldWaveSweep 3.6s ease-in-out infinite;
+    }
+    @keyframes ldWaveSweep {
+      0% { transform: translateX(-115%); }
+      48%, 100% { transform: translateX(115%); }
+    }
+
     .ld-pill {
       position: relative; overflow: hidden;
-      width: 100%; height: 52px; border-radius: 999px;
+      width: 100%; height: 46px; border-radius: 999px;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 1.5rem; font-size: 0.9rem; font-weight: 500; color: rgba(255,255,255,0.9);
-      opacity: 0; box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-      animation: ldPillIn .9s var(--e-bounce) forwards, ldPillFloat 3.4s ease-in-out infinite alternate;
-      animation-delay: var(--d), calc(var(--d) + 1s);
+      padding: 0 1.35rem; font-size: 0.86rem; font-weight: 500;
+      color: rgba(255, 255, 255, 0.86);
+      opacity: 0;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      animation: ldPillIn 0.85s var(--e-bounce) forwards, ldPillFloat 3.4s ease-in-out infinite alternate;
+      animation-delay: var(--d), calc(var(--d) + 0.9s);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.35s var(--e-soft), opacity 0.3s ease;
     }
     .ld-pill::before {
       counter-increment: pill; content: '0' counter(pill); order: 2;
-      font-family: var(--font-mono); font-size: .65rem; opacity: .55;
+      font-family: var(--font-mono); font-size: 0.65rem; opacity: 0.6;
+      transition: color 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
     }
     .ld-pill::after {
       content: ''; position: absolute; inset: 0; pointer-events: none;
-      background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.22) 50%, transparent 70%);
-      transform: translateX(-120%);
-      animation: ldShimmer 2.6s ease-in-out infinite;
-      animation-delay: calc(var(--d) + 1.2s);
+      background: linear-gradient(110deg, transparent 28%, rgba(255, 255, 255, 0.24) 50%, transparent 72%);
+      transform: translateX(-130%);
+      animation: ldPillShimmer 2.6s ease-in-out infinite;
+      animation-delay: calc(var(--d) + 1s);
     }
-    .ld-pill:nth-child(1) { background: #1C1C1C; --d: .30s; --x: -70px; }
-    .ld-pill:nth-child(2) { background: #1E3A5F; --d: .42s; --x:  70px; }
-    .ld-pill:nth-child(3) { background: #4A3B4C; --d: .54s; --x: -70px; }
-    .ld-pill:nth-child(4) { background: #6D7E6A; --d: .66s; --x:  70px; }
-    .ld-pill:nth-child(5) { background: #B85D2B; --d: .78s; --x: -70px; }
-    .ld-pill:nth-child(6) { background: #E3DCD6; color: #1C1C1C; --d: .90s; --x: 70px; }
+    @keyframes ldPillShimmer {
+      0% { transform: translateX(-130%); }
+      55%, 100% { transform: translateX(130%); }
+    }
+
+    .ld-pill:nth-child(1) { background: linear-gradient(90deg, #171615, #24211E); --d: 0.25s; --x: -75px; }
+    .ld-pill:nth-child(2) { background: linear-gradient(90deg, #162B45, #1E3A5F); --d: 0.34s; --x:  75px; }
+    .ld-pill:nth-child(3) { background: linear-gradient(90deg, #3A2E3C, #4A3B4C); --d: 0.43s; --x: -75px; }
+    .ld-pill:nth-child(4) { background: linear-gradient(90deg, #546350, #6D7E6A); --d: 0.52s; --x:  75px; }
+    .ld-pill:nth-child(5) { background: linear-gradient(90deg, #974A1F, #B85D2B); --d: 0.61s; --x: -75px; }
+    .ld-pill:nth-child(6) { background: linear-gradient(90deg, #DCD5CE, #EFE9E2); color: #1C1612; --d: 0.70s; --x: 75px; }
+    .ld-pill:nth-child(6)::before { color: #4A3B2C; opacity: 0.75; }
 
     @keyframes ldPillIn {
-      from { opacity: 0; transform: translateX(var(--x)) scale(.92); }
-      to   { opacity: 1; transform: none; }
+      0% { opacity: 0; transform: translateX(var(--x)) rotateY(-28deg) scale(0.88); }
+      100% { opacity: 1; transform: translateX(0) rotateY(0deg) scale(1); }
     }
-    @keyframes ldPillFloat { from { translate: 0 -2px; } to { translate: 0 3px; } }
-    @keyframes ldShimmer { 0% { transform: translateX(-120%); } 55%, 100% { transform: translateX(120%); } }
+    @keyframes ldPillFloat {
+      from { translate: 0 -1.5px; }
+      to   { translate: 0 2.5px; }
+    }
 
+    /* Active sync state */
+    .ld-pill.is-done {
+      opacity: 0.72;
+      border-color: rgba(232, 193, 88, 0.25);
+    }
+    .ld-pill.is-done::before {
+      color: #E8C158;
+      opacity: 0.95;
+    }
+    .ld-pill.is-active {
+      opacity: 1 !important;
+      border-color: rgba(232, 193, 88, 0.85);
+      box-shadow: 0 0 0 1px rgba(232, 193, 88, 0.4), 0 10px 26px rgba(232, 193, 88, 0.25);
+      transform: scale(1.025);
+    }
+    .ld-pill.is-active::before {
+      color: #FBF6EC;
+      opacity: 1;
+      transform: scale(1.15);
+    }
+
+    /* Bottom HUD Footer */
     .ld-footer {
-      position: relative; z-index: 1; display: flex; flex-direction: column; gap: 0.5rem;
-      transition: opacity .5s ease, transform .8s var(--e-soft);
+      position: relative; z-index: 4; display: flex; flex-direction: column; gap: 0.55rem;
+      transition: opacity 0.45s ease, transform 0.65s var(--e-soft);
+    }
+    .ld-status-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
     }
     .ld-status {
-      height: 1.1rem; overflow: hidden;
-      font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; color: #A39A8E;
-      opacity: 0; animation: ldFadeIn 1s ease .4s forwards;
+      height: 1.25rem; overflow: hidden; position: relative;
+      font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.2em;
+      text-transform: uppercase; font-weight: 600; color: #A39A8E;
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      opacity: 0; animation: ldFadeIn 0.8s ease 0.35s forwards;
     }
     .ld-status span { display: block; }
-    .ld-status span.tick { animation: ldStatusIn .5s var(--e-soft); }
+    .ld-status span.tick { animation: ldStatusIn 0.42s var(--e-soft); }
+    .ld-cursor {
+      display: inline-block; width: 7px; height: 12px; background: #E8C158;
+      animation: ldCursorBlink 0.85s steps(1) infinite;
+    }
+    .ld-stage-tag {
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.16em; color: #E8C158;
+      opacity: 0; animation: ldFadeIn 0.8s ease 0.35s forwards;
+    }
+    @keyframes ldFadeIn { to { opacity: 1; } }
     @keyframes ldStatusIn { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: none; } }
+    @keyframes ldCursorBlink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
 
-    .ld-counter-row { position: relative; display: flex; align-items: flex-end; justify-content: space-between; padding-bottom: 1rem; }
-    .ld-counter-row::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(255,255,255,0.18); }
+    .ld-counter-row {
+      position: relative; display: flex; align-items: flex-end; justify-content: space-between;
+      padding-bottom: 1rem;
+    }
+    .ld-counter-row::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
     .ld-counter {
-      font-family: var(--font-mono); font-size: clamp(4rem, 12vw, 6rem); font-weight: 700; line-height: 0.8; letter-spacing: -0.05em;
-      opacity: 0; animation: ldFadeIn .8s ease .4s forwards; transition: color .4s;
+      font-family: var(--font-mono); font-size: clamp(4rem, 11.5vw, 6.2rem);
+      font-weight: 700; line-height: 0.8; letter-spacing: -0.05em;
+      opacity: 0; animation: ldFadeIn 0.8s ease 0.3s forwards;
+      transition: color 0.4s ease, text-shadow 0.4s ease, transform 0.35s var(--e-bounce);
+      font-variant-numeric: tabular-nums;
     }
-    #loader.done .ld-counter { color: #E8C158; }
+    #loader.done .ld-counter {
+      color: #E8C158;
+      text-shadow: 0 0 32px rgba(232, 193, 88, 0.75);
+      transform: scale(1.04);
+    }
     .ld-pct {
-      font-family: var(--font-serif); font-style: italic; font-size: clamp(1.6rem, 5vw, 2.4rem);
-      color: #E8C158; line-height: 1; opacity: 0; animation: ldFadeIn .8s ease .5s forwards;
+      font-family: var(--font-serif); font-style: italic;
+      font-size: clamp(1.7rem, 5vw, 2.4rem); color: #E8C158; line-height: 1;
+      opacity: 0;
+      animation: ldFadeIn 0.8s ease 0.4s forwards, ldPctBob 2s ease-in-out infinite alternate;
     }
+    @keyframes ldPctBob {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-4px); }
+    }
+
     .ld-bar {
-      position: absolute; left: 0; bottom: 0; height: 2px; width: 0; z-index: 1;
-      background: linear-gradient(90deg, #C9932E, #F0D27A); box-shadow: 0 0 12px rgba(232,193,88,.8);
+      position: absolute; left: 0; bottom: 0; height: 3px; width: 0; z-index: 2;
+      background: linear-gradient(90deg, #C9932E, #F0D27A, #FBF6EC, #F0D27A);
+      background-size: 200% 100%;
+      box-shadow: 0 0 18px rgba(232, 193, 88, 0.95);
+      animation: ldBarFlow 1.4s linear infinite;
+      transition: width 0.1s linear;
+    }
+    @keyframes ldBarFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
     }
     .ld-bar::after {
-      content: ''; position: absolute; right: -4px; top: 50%; width: 8px; height: 8px; margin-top: -4px;
-      border-radius: 50%; background: #F0D27A; box-shadow: 0 0 14px 4px rgba(240,210,122,.7);
+      content: ''; position: absolute; right: -5px; top: 50%; width: 10px; height: 10px;
+      margin-top: -5px; border-radius: 50%; background: #FBF6EC;
+      box-shadow: 0 0 18px 6px rgba(240, 210, 122, 0.95);
+      animation: ldSparkPulse 0.9s ease-in-out infinite alternate;
+    }
+    @keyframes ldSparkPulse {
+      from { transform: scale(0.8); opacity: 0.7; }
+      to   { transform: scale(1.3); opacity: 1; }
     }
 
-    @media (max-height: 700px) { .ld-pill { height: 44px; } .ld-avatar-wrap { margin-bottom: 1.2rem; } }
+    /* Short viewport adjustments */
+    @media (max-height: 780px) {
+      .ld-avatar-wrap { width: 112px; height: 112px; margin-bottom: 1.35rem; }
+      .ld-avatar { width: 72px; height: 72px; }
+      .ld-pill { height: 40px; font-size: 0.8rem; }
+      .ld-pills { gap: 0.4rem; }
+      .ld-counter { font-size: clamp(3rem, 9vw, 4.5rem); }
+    }
+    @media (max-height: 640px) {
+      .ld-avatar-wrap { width: 90px; height: 90px; margin-bottom: 1rem; }
+      .ld-avatar { width: 58px; height: 58px; }
+      .ld-pill { height: 35px; font-size: 0.75rem; padding: 0 1.1rem; }
+      .ld-pills { gap: 0.32rem; }
+      .ld-counter { font-size: 2.8rem; }
+    }
+    @media (max-width: 480px) {
+      .ld-header__coords { display: none; }
+      .ld-corner { width: 16px; height: 16px; }
+    }
     @media (prefers-reduced-motion: reduce) {
       #loader::before, #loader *, #loader *::before, #loader *::after {
-        animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
       }
     }
 
@@ -625,20 +921,61 @@
 <body class="locked">
 
   <!-- LOADING SCREEN -->
-  <div id="loader">
-    <div class="ld-header">Prabhat Bhattarai · Portfolio</div>
+  <div id="loader" role="status" aria-live="polite">
+    <div class="ld-bg-grid" aria-hidden="true"></div>
+    <div class="ld-orbs" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="ld-scanline" aria-hidden="true"></div>
 
+    <!-- Viewfinder corners -->
+    <span class="ld-corner ld-corner--tl" aria-hidden="true"></span>
+    <span class="ld-corner ld-corner--tr" aria-hidden="true"></span>
+    <span class="ld-corner ld-corner--bl" aria-hidden="true"></span>
+    <span class="ld-corner ld-corner--br" aria-hidden="true"></span>
+
+    <!-- Top HUD -->
+    <div class="ld-header">
+      <div class="ld-header__brand">
+        <span class="ld-rec-dot" aria-hidden="true"></span>
+        <span>Prabhat Bhattarai · Portfolio</span>
+      </div>
+      <div class="ld-header__coords">
+        <span>27°42'N 85°19'E</span>
+        <i>· KTM</i>
+      </div>
+    </div>
+
+    <!-- Center Stage -->
     <div class="ld-center">
       <div class="ld-avatar-wrap">
-        <span class="ld-ring"></span>
-        <span class="ld-pulse"></span>
-        <span class="ld-pulse ld-pulse--2"></span>
+        <!-- Focus tick ring SVG -->
+        <svg class="ld-aperture-svg" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+          <circle cx="80" cy="80" r="74" stroke="rgba(232,193,88,0.28)" stroke-width="1" stroke-dasharray="4 8"/>
+          <circle cx="80" cy="80" r="68" stroke="rgba(232,193,88,0.14)" stroke-width="0.75" stroke-dasharray="2 6"/>
+        </svg>
+
+        <!-- Aperture blades SVG -->
+        <svg class="ld-aperture-blades" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+          <polygon points="70,8 92,26 70,38 48,26" fill="rgba(232,193,88,0.18)" stroke="rgba(232,193,88,0.45)" stroke-width="1"/>
+          <polygon points="70,8 92,26 70,38 48,26" fill="rgba(232,193,88,0.18)" stroke="rgba(232,193,88,0.45)" stroke-width="1" transform="rotate(60 70 70)"/>
+          <polygon points="70,8 92,26 70,38 48,26" fill="rgba(232,193,88,0.18)" stroke="rgba(232,193,88,0.45)" stroke-width="1" transform="rotate(120 70 70)"/>
+          <polygon points="70,8 92,26 70,38 48,26" fill="rgba(232,193,88,0.18)" stroke="rgba(232,193,88,0.45)" stroke-width="1" transform="rotate(180 70 70)"/>
+          <polygon points="70,8 92,26 70,38 48,26" fill="rgba(232,193,88,0.18)" stroke="rgba(232,193,88,0.45)" stroke-width="1" transform="rotate(240 70 70)"/>
+          <polygon points="70,8 92,26 70,38 48,26" fill="rgba(232,193,88,0.18)" stroke="rgba(232,193,88,0.45)" stroke-width="1" transform="rotate(300 70 70)"/>
+        </svg>
+
+        <span class="ld-ring" aria-hidden="true"></span>
+        <span class="ld-ring--reverse" aria-hidden="true"></span>
+        <span class="ld-pulse" aria-hidden="true"></span>
+        <span class="ld-pulse ld-pulse--2" aria-hidden="true"></span>
+
         <div class="ld-avatar">
           <img src="profilewebsite.jpg" alt="Prabhat" onerror="this.style.display='none';">
         </div>
       </div>
 
-      <div class="ld-pills">
+      <div class="ld-pills" id="ldPills">
         <div class="ld-pill">Prabhat Bhattarai</div>
         <div class="ld-pill">Photography</div>
         <div class="ld-pill">Web Development</div>
@@ -648,8 +985,15 @@
       </div>
     </div>
 
+    <!-- Bottom HUD -->
     <div class="ld-footer">
-      <div class="ld-status"><span id="ldStatus">Loading the frames</span></div>
+      <div class="ld-status-row">
+        <div class="ld-status">
+          <span id="ldStatus">Loading the frames</span>
+          <span class="ld-cursor" aria-hidden="true"></span>
+        </div>
+        <div class="ld-stage-tag" id="ldStageTag">01 / 05</div>
+      </div>
       <div class="ld-counter-row">
         <div class="ld-counter" id="ldCounter">000</div>
         <div class="ld-pct">%</div>
@@ -896,7 +1240,6 @@
         </div>
 
         <div class="timeline">
-          <!-- Timeline items use their own alternating animation classes now -->
           <div class="tl-item rv anim-left">
             <div class="tl-when">2025 — Present</div>
             <div class="tl-body">
@@ -1026,23 +1369,27 @@
     document.getElementById('year').textContent = new Date().getFullYear();
 
     // ==========================================
-    // 1. LOADING SCREEN LOGIC
+    // 1. LOADING SCREEN LOGIC (DEBUGGED & SYNCED)
     // ==========================================
     const loader = document.getElementById('loader');
     const counterEl = document.getElementById('ldCounter');
     const barEl = document.getElementById('ldBar');
     const statusEl = document.getElementById('ldStatus');
+    const stageTagEl = document.getElementById('ldStageTag');
+    const pills = Array.from(document.querySelectorAll('#ldPills .ld-pill'));
 
     const stages = [
-      [0,   'Loading the frames'],
-      [25,  'Compiling the code'],
-      [50,  'Grading the colour'],
-      [75,  'Setting the type'],
-      [100, 'Ready']
+      [0,   'Loading the frames',     '01 / 05'],
+      [20,  'Compiling the code',     '02 / 05'],
+      [40,  'Grading the colour',     '03 / 05'],
+      [60,  'Setting the type',       '04 / 05'],
+      [80,  'Polishing the archive',  '05 / 05'],
+      [96,  'Ready',                  'DONE']
     ];
+
     let stage = -1;
-    const DURATION = 2800;
-    const startAt = performance.now() + 400;
+    const DURATION = 3200;
+    const startAt = performance.now() + 350;
     const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
     function setStage(p) {
@@ -1050,28 +1397,60 @@
       stages.forEach((s, i) => { if (p >= s[0]) idx = i; });
       if (idx === stage) return;
       stage = idx;
+
       statusEl.textContent = stages[idx][1];
+      if (stageTagEl) stageTagEl.textContent = stages[idx][2];
+
       statusEl.classList.remove('tick');
       void statusEl.offsetWidth;
       statusEl.classList.add('tick');
+
+      // Sync the 6 pills sequentially with progress
+      const pillIdx = Math.min(pills.length - 1, Math.floor((p / 100) * pills.length));
+      pills.forEach((pill, i) => {
+        pill.classList.toggle('is-active', i === pillIdx && p < 100);
+        pill.classList.toggle('is-done', i < pillIdx || p >= 100);
+      });
+    }
+
+    function finishLoader() {
+      loader.classList.add('done');
+      pills.forEach(pill => {
+        pill.classList.remove('is-active');
+        pill.classList.add('is-done');
+      });
+      setTimeout(() => {
+        loader.classList.add('exit');
+        document.body.classList.remove('locked');
+        document.body.classList.add('ready');
+      }, 620);
     }
 
     function loaderFrame(now) {
       const t = Math.min(Math.max((now - startAt) / DURATION, 0), 1);
       const p = Math.round(ease(t) * 100);
+
       counterEl.textContent = String(p).padStart(3, '0');
       barEl.style.width = p + '%';
       setStage(p);
 
-      if (t < 1) { requestAnimationFrame(loaderFrame); return; }
-
-      loader.classList.add('done');
-      setTimeout(() => {
-        loader.classList.add('exit');
-        document.body.classList.remove('locked');
-        document.body.classList.add('ready');
-      }, 600);
+      if (t < 1) {
+        requestAnimationFrame(loaderFrame);
+        return;
+      }
+      finishLoader();
     }
+
+    // Fallback in case tab is backgrounded/throttled
+    const fallbackTimer = setTimeout(() => {
+      if (!loader.classList.contains('done')) {
+        counterEl.textContent = '100';
+        barEl.style.width = '100%';
+        setStage(100);
+        finishLoader();
+      }
+    }, 4200);
+
     requestAnimationFrame(loaderFrame);
 
     // ==========================================
