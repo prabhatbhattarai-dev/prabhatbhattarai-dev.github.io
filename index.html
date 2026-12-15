@@ -925,20 +925,30 @@
     .foot__inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: .78rem; color: var(--muted); }
 
     /* ==========================================================
-       SCROLL REVEAL ANIMATIONS (The Magic)
+       SCROLL REVEAL ANIMATIONS (REPLAY ON SCROLL UP & DOWN)
        ========================================================== */
-    .rv { opacity: 0; transition: opacity 1s var(--e-soft), transform 1s var(--e-soft); will-change: opacity, transform; }
-    .rv.anim-up { transform: translateY(50px); }
-    .rv.anim-down { transform: translateY(-50px); }
-    .rv.anim-left { transform: translateX(-50px); }
-    .rv.anim-right { transform: translateX(50px); }
-    .rv.anim-zoom { transform: scale(0.9); }
-    .rv.anim-rotate { transform: translateY(40px) rotate(3deg); }
+    .rv {
+      opacity: 0;
+      transition: opacity 0.85s var(--e-soft), transform 0.85s var(--e-soft);
+      will-change: opacity, transform;
+    }
+    .rv.anim-up { transform: translateY(55px); }
+    .rv.anim-down { transform: translateY(-55px); }
+    .rv.anim-left { transform: translateX(-55px); }
+    .rv.anim-right { transform: translateX(55px); }
+    .rv.anim-zoom { transform: scale(0.88); }
+    .rv.anim-rotate { transform: translateY(45px) rotate(4deg); }
 
-    body.ready .rv.is-in { opacity: 1; transform: translate(0) scale(1) rotate(0); }
-    body.ready .rv.is-in:nth-child(1) { transition-delay: 0.1s; }
-    body.ready .rv.is-in:nth-child(2) { transition-delay: 0.2s; }
-    body.ready .rv.is-in:nth-child(3) { transition-delay: 0.3s; }
+    /* Active state */
+    body.ready .rv.is-in {
+      opacity: 1;
+      transform: translate(0) scale(1) rotate(0);
+    }
+
+    /* Staggered delays for grouped items */
+    body.ready .rv.is-in:nth-child(1) { transition-delay: 0.05s; }
+    body.ready .rv.is-in:nth-child(2) { transition-delay: 0.15s; }
+    body.ready .rv.is-in:nth-child(3) { transition-delay: 0.25s; }
 
     @media (max-width: 1000px) {
       .nav { display: none; }
@@ -951,7 +961,7 @@
       .contact__lbl { grid-column: 1 / -1; }
       .contact__val { font-size: 1.05rem; }
       .cursor, .rope-container { display: none !important; }
-      .rv.anim-left, .rv.anim-right { transform: translateY(30px); }
+      .rv.anim-left, .rv.anim-right { transform: translateY(35px); }
     }
   </style>
 </head>
@@ -1625,13 +1635,17 @@
     }
 
     // ==========================================
-    // 4. OTHER UI LOGIC (Reveal, Marquee, Copy)
+    // 4. OTHER UI LOGIC (Reveal replay on scroll up/down, Marquee, Copy)
     // ==========================================
     const rvs = document.querySelectorAll('.rv');
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => {
         entries.forEach(e => {
-          if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+          if (e.isIntersecting) {
+            e.target.classList.add('is-in');
+          } else {
+            e.target.classList.remove('is-in');
+          }
         });
       }, { threshold: 0.1, rootMargin: '0px 0px -4% 0px' });
       rvs.forEach(el => io.observe(el));
