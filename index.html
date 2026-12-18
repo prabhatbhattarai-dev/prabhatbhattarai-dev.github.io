@@ -324,7 +324,7 @@
     }
 
     .ld-avatar-wrap {
-      position: relative; width: 124px; height: 124px;
+      position: relative; width: 118px; height: 118px;
       display: grid; place-items: center;
     }
 
@@ -355,17 +355,32 @@
     }
     @keyframes ldSpinSlow { to { transform: rotate(360deg); } }
 
+    /* PROFILE PICTURE FIXED: compact, properly framed face, circular clipping */
     .ld-avatar {
-      position: relative; width: 92px; height: 92px; border-radius: 50%; overflow: hidden;
-      background: #14181F; display: grid; place-items: center; z-index: 3;
+      position: relative;
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #14181F;
+      display: grid;
+      place-items: center;
+      padding: 3px;
+      z-index: 3;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(232, 193, 88, 0.45);
     }
     .ld-avatar::before {
       content: 'PB'; color: #E8C158; font-family: var(--font-mono); font-weight: 700;
-      font-size: 1.6rem; position: absolute; z-index: 0;
+      font-size: 1.5rem; position: absolute; z-index: 0;
     }
     .ld-avatar img {
-      width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 72%; /* shifts crop down so face is centered */
+      border-radius: 50%;
+      position: relative;
+      z-index: 1;
     }
 
     /* Stack Badges (Synced to Progress) */
@@ -490,8 +505,9 @@
         padding: 0.9rem 1rem;
         gap: 1rem;
       }
-      .ld-avatar-wrap { width: 84px; height: 84px; flex-shrink: 0; }
-      .ld-avatar { width: 64px; height: 64px; }
+      .ld-avatar-wrap { width: 76px; height: 76px; flex-shrink: 0; }
+      .ld-avatar { width: 60px; height: 60px; padding: 2.5px; }
+      .ld-avatar img { object-position: 50% 72%; }
       .ld-pills { grid-template-columns: repeat(2, 1fr); gap: 0.35rem; }
       .ld-pill { height: 28px; font-size: 0.64rem; padding: 0 0.45rem; }
       .ld-header__right { display: none; }
