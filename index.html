@@ -38,6 +38,7 @@
       --glow-2: rgba(179, 140, 255, 0.18);
       --grid: rgba(148, 163, 189, 0.07);
       --scrim: rgba(5, 9, 18, 0.72);
+      --fo: 0.28;
     }
 
     :root,
@@ -60,6 +61,7 @@
       --glow-2: rgba(124, 58, 237, 0.15);
       --grid: rgba(37, 99, 235, 0.10);
       --scrim: rgba(11, 22, 48, 0.5);
+      --fo: 0.2;
     }
 
     :root {
@@ -86,6 +88,7 @@
       overflow-x: clip;
       touch-action: manipulation;
       scroll-padding-top: 5rem;
+      scrollbar-gutter: stable;
     }
     body {
       font-family: var(--font);
@@ -172,6 +175,7 @@
       opacity: 0.17; overflow: hidden;
       font-family: var(--font-mono); font-size: 0.72rem; color: var(--ld);
       line-height: 1.4; letter-spacing: 0.1em; user-select: none;
+      transition: opacity 0.4s ease, transform 0.6s var(--e-soft);
     }
     .ld-code-rain span {
       display: inline-block; writing-mode: vertical-rl; text-orientation: upright;
@@ -231,6 +235,7 @@
     #loader.exit .ld-center, #loader.exit .ld-footer, #loader.exit .ld-header, #loader.exit .ld-code-rain {
       opacity: 0; transform: translateY(-22px);
     }
+    #loader.exit .ld-header { animation: none; }
 
     .ld-terminal {
       background: rgba(10, 16, 30, 0.9); border: 1px solid rgba(255, 255, 255, 0.1);
@@ -362,9 +367,6 @@
       .ld-term-body { min-height: 130px; }
       .ld-counter { font-size: 3rem; }
     }
-    html[data-motion="off"] #loader::before, html[data-motion="off"] #loader *, html[data-motion="off"] #loader *::before, html[data-motion="off"] #loader *::after {
-      animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
-    }
 
     /* ==========================================================
        THE ROPE (theme toggle)
@@ -410,10 +412,9 @@
 
     ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
     html.vt-running body, html.vt-running .hdr, html.vt-running .theme-btn { transition: none !important; }
-    html[data-motion="off"] .rope-swing { animation: none !important; }
 
     /* ==========================================================
-       PROGRESS + CURSOR (grain removed — cleaner, more "screen")
+       PROGRESS + CURSOR
        ========================================================== */
     .progress {
       position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 1000;
@@ -550,7 +551,7 @@
         var(--bg);
     }
     .hero::before {
-      content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
       background-image:
         linear-gradient(var(--grid) 1px, transparent 1px),
         linear-gradient(90deg, var(--grid) 1px, transparent 1px);
@@ -558,6 +559,7 @@
       mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 85%);
       -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 85%);
     }
+    .hero > .shell { position: relative; z-index: 2; }
     .hero__main { display: grid; grid-template-columns: 1.35fr 1fr; gap: 3rem; align-items: center; padding: 1.5rem 0; }
 
     .hero__title {
@@ -595,7 +597,8 @@
       border: 1px solid var(--accent);
       background: linear-gradient(140deg, var(--surface), var(--surface-2));
       box-shadow: 14px 14px 0 var(--accent-dim), 0 40px 80px -40px var(--glow);
-      transition: transform .8s var(--e-soft);
+      transition: transform .2s ease-out;
+      will-change: transform;
     }
     .hero__frame::before {
       content: 'PB'; position: absolute; inset: 0; z-index: 0; display: grid; place-items: center;
@@ -617,7 +620,8 @@
       overflow: hidden; background: var(--bg-2); color: var(--accent);
       padding: 1rem 0; user-select: none; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
     }
-    .marquee__track { display: flex; align-items: center; gap: 2rem; width: max-content; animation: marqueeScroll 36s linear infinite; }
+    .marquee__track { display: flex; align-items: center; width: max-content; animation: marqueeScroll 36s linear infinite; }
+    .marquee__track > * { margin-right: 2rem; }
     .marquee__track span { font-family: var(--font-mono); font-weight: 500; font-size: clamp(.95rem, 1.8vw, 1.3rem); white-space: nowrap; }
     .marquee__track i { font-style: normal; font-size: .8rem; color: var(--accent-2); }
     @keyframes marqueeScroll { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
@@ -762,35 +766,44 @@
     }
 
     /* ==========================================================
-       IT ANIMATIONS
+       IT ANIMATIONS (toned down & layered behind hero content)
        ========================================================== */
     .hero__canvas {
-      position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%;
-      pointer-events: none; opacity: .9;
-      mask-image: radial-gradient(ellipse 95% 90% at 70% 45%, #000 0%, transparent 90%);
-      -webkit-mask-image: radial-gradient(ellipse 95% 90% at 70% 45%, #000 0%, transparent 90%);
+      position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%;
+      pointer-events: none; opacity: .42;
+      mask-image: radial-gradient(ellipse 85% 80% at 78% 48%, #000 0%, transparent 74%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 80% at 78% 48%, #000 0%, transparent 74%);
     }
+    html[data-theme="light"] .hero__canvas { opacity: .26; }
+
     .blob {
-      position: absolute; border-radius: 50%; pointer-events: none; z-index: -1; filter: blur(60px);
+      position: absolute; border-radius: 50%; pointer-events: none; z-index: 0; filter: blur(60px);
       animation: blobFloat 16s ease-in-out infinite;
     }
-    .blob--1 { width: 38vmax; height: 38vmax; top: -14vmax; right: -10vmax; background: radial-gradient(circle, var(--accent) 0%, transparent 65%); opacity: .28; }
-    .blob--2 { width: 32vmax; height: 32vmax; bottom: -12vmax; left: -8vmax; background: radial-gradient(circle, var(--accent-2) 0%, transparent 65%); opacity: .24; animation-delay: -6s; }
+    .blob--1 { width: 38vmax; height: 38vmax; top: -14vmax; right: -10vmax; background: radial-gradient(circle, var(--accent) 0%, transparent 65%); opacity: .22; }
+    .blob--2 { width: 32vmax; height: 32vmax; bottom: -12vmax; left: -8vmax; background: radial-gradient(circle, var(--accent-2) 0%, transparent 65%); opacity: .18; animation-delay: -6s; }
+    html[data-theme="light"] .blob--1 { opacity: .16; }
+    html[data-theme="light"] .blob--2 { opacity: .14; }
     @keyframes blobFloat { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(4vmax, 3vmax) scale(1.12); } }
 
-    .floaters { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+    .floaters {
+      position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none;
+      mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.55) 14%, rgba(0,0,0,.2) 46%, rgba(0,0,0,.2) 68%, rgba(0,0,0,.55) 86%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.55) 14%, rgba(0,0,0,.2) 46%, rgba(0,0,0,.2) 68%, rgba(0,0,0,.55) 86%, transparent 100%);
+    }
     .floater {
       position: absolute; bottom: -3rem; left: var(--x); font-family: var(--font-mono); font-weight: 500;
-      font-size: var(--fs, 1rem); color: var(--accent); opacity: 0;
-      animation: floatUp var(--d, 18s) linear infinite; animation-delay: var(--dl, 0s);
+      font-size: var(--fs, 0.8rem); color: var(--accent); opacity: 0;
+      animation: floatUp var(--d, 22s) linear infinite; animation-delay: var(--dl, 0s);
+      will-change: transform, opacity;
     }
     .floater:nth-child(3n) { color: var(--accent-2); }
     .floater:nth-child(3n+1) { color: var(--accent-3); }
     @keyframes floatUp {
       0% { transform: translateY(0) rotate(0deg); opacity: 0; }
-      10% { opacity: .6; }
-      90% { opacity: .6; }
-      100% { transform: translateY(-115vh) rotate(var(--r, 20deg)); opacity: 0; }
+      15% { opacity: var(--fo, 0.22); }
+      85% { opacity: var(--fo, 0.22); }
+      100% { transform: translateY(-112vh) rotate(var(--r, 12deg)); opacity: 0; }
     }
 
     .hero__term {
@@ -874,25 +887,21 @@
     @media (max-width: 1000px) {
       .hero__visual { margin-bottom: 1.5rem; }
       .codecard { right: .25rem; bottom: -1rem; width: 13.5rem; font-size: .64rem; }
+      .hero__canvas {
+        mask-image: radial-gradient(ellipse 90% 80% at 50% 35%, #000 0%, transparent 78%);
+        -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 35%, #000 0%, transparent 78%);
+      }
+      .floaters {
+        mask-image: linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,.15) 55%, transparent 100%);
+        -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,.15) 55%, transparent 100%);
+      }
     }
     @media (max-width: 420px) { .codecard { width: 12rem; font-size: .6rem; } }
-    html[data-motion="off"] .blob,
-    html[data-motion="off"] .floater,
-    html[data-motion="off"] .codecard,
-    html[data-motion="off"] .resume-card__doc::after,
-    html[data-motion="off"] .section__title::after,
-    html[data-motion="off"] .hero__term .caret,
-    html[data-motion="off"] .section::before { animation: none !important; }
-    html[data-motion="off"] .floaters, html[data-motion="off"] .hero__canvas { display: none; }
-    html[data-motion="off"] .codecard__body .l { animation: none !important; width: 100%; }
-    html[data-motion="off"] .chip { animation: none !important; }
-    html[data-motion="off"] .motion-btn { opacity: .65; }
-    html[data-motion="off"] .timeline::before { transform: none; }
 
     /* ==========================================================
-       SCROLL REVEAL (replays on scroll up & down)
+       SCROLL REVEAL (one-time per element)
        ========================================================== */
-    .rv { opacity: 0; transition: opacity 0.85s var(--e-soft), transform 0.85s var(--e-soft); will-change: opacity, transform; }
+    .rv { opacity: 0; transition: opacity 0.85s var(--e-soft), transform 0.85s var(--e-soft); }
     .rv.anim-up { transform: translateY(55px); }
     .rv.anim-down { transform: translateY(-55px); }
     .rv.anim-left { transform: translateX(-55px); }
@@ -920,9 +929,6 @@
       .rv.anim-left, .rv.anim-right { transform: translateY(35px); }
       .pitem { grid-template-columns: 2.4rem 1fr auto; gap: .9rem; }
     }
-    html[data-motion="off"] { scroll-behavior: auto; }
-    html[data-motion="off"] .marquee__track, html[data-motion="off"] .hero__title .line:last-child::after { animation: none; }
-    html[data-motion="off"] .rv { transition: none; }
   </style>
 </head>
 <body class="locked">
@@ -1038,10 +1044,6 @@
       </nav>
 
       <div class="hdr__actions">
-        <button type="button" class="theme-btn motion-btn" id="motionToggle" aria-label="Turn background animations on or off" aria-pressed="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>
-          <span class="theme-btn__label" id="motionLabel">Motion: On</span>
-        </button>
         <button type="button" class="theme-btn" id="themeToggle" aria-label="Switch theme">
           <svg class="theme-btn__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
           <svg class="theme-btn__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -1587,8 +1589,7 @@
         themeBtn.classList.add('is-spinning');
       }
 
-      const reduce = document.documentElement.getAttribute('data-motion') === 'off';
-      if (!document.startViewTransition || reduce) {
+      if (!document.startViewTransition) {
         applyTheme();
         return;
       }
@@ -1661,19 +1662,18 @@
     }
 
     // ==========================================
-    // 4. OTHER UI LOGIC (Reveal replay on scroll up/down, Marquee, Copy)
+    // 4. OTHER UI LOGIC (one-time reveal, Marquee, Copy)
     // ==========================================
     const rvs = document.querySelectorAll('.rv');
     if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => {
+      const io = new IntersectionObserver((entries, obs) => {
         entries.forEach(e => {
           if (e.isIntersecting) {
             e.target.classList.add('is-in');
-          } else {
-            e.target.classList.remove('is-in');
+            obs.unobserve(e.target);
           }
         });
-      }, { threshold: 0.1, rootMargin: '0px 0px -4% 0px' });
+      }, { threshold: 0.08, rootMargin: '0px 0px -2% 0px' });
       rvs.forEach(el => io.observe(el));
     } else {
       rvs.forEach(el => el.classList.add('is-in'));
@@ -1697,26 +1697,16 @@
     }
 
     // ==========================================
-    // 5. IT ANIMATIONS (code rain, floaters, typing, tilt, spotlight, cursor)
+    // 5. IT ANIMATIONS (subtle code rain, floaters, typing, tilt, spotlight, cursor)
     // ==========================================
     (function () {
       const finePointer = window.matchMedia('(pointer: fine)').matches;
 
-      // Motion switch: animations are ON by default, visitors can turn them off (remembered)
+      // Animations are always on (the Motion toggle has been removed)
       const rootEl = document.documentElement;
-      const motionBtn = document.getElementById('motionToggle');
-      const motionLabel = document.getElementById('motionLabel');
-      let motionOn = true;
-      try { if (localStorage.getItem('pb-motion') === 'off') motionOn = false; } catch (e) {}
-      function setMotion(on, save) {
-        motionOn = on;
-        rootEl.setAttribute('data-motion', on ? 'on' : 'off');
-        if (motionBtn) motionBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-        if (motionLabel) motionLabel.textContent = on ? 'Motion: On' : 'Motion: Off';
-        if (save) { try { on ? localStorage.removeItem('pb-motion') : localStorage.setItem('pb-motion', 'off'); } catch (e) {} }
-      }
-      setMotion(motionOn, false);
-      if (motionBtn) motionBtn.addEventListener('click', () => setMotion(!motionOn, true));
+      const motionOn = true;
+      rootEl.setAttribute('data-motion', 'on');
+      try { localStorage.removeItem('pb-motion'); } catch (e) {}
 
       // second marquee row
       const track2 = document.getElementById('marqueeTrack2');
@@ -1731,7 +1721,6 @@
       if (roleEl) {
         let ri = 0, ci = 0, del = false;
         (function tick() {
-          if (!motionOn) { roleEl.textContent = roles[0]; setTimeout(tick, 500); return; }
           const word = roles[ri];
           roleEl.textContent = word.slice(0, ci);
           let delay = del ? 40 : 85;
@@ -1742,38 +1731,40 @@
         })();
       }
 
-      // floating code symbols
+      // floating code symbols — small, subtle, and masked away from the headline
       const floaters = document.getElementById('heroFloaters');
       if (floaters) {
-        const syms = ['</>', '{ }', '();', '=>', '01', 'git', 'npm', 'def', 'const', '&&', '[]', 'async', '#!', '++'];
-        for (let i = 0; i < 22; i++) {
+        const syms = ['</>', '{ }', '()', '=>', '01', 'fn', '[]', '&&', '++', '//', '<>', ';'];
+        for (let i = 0; i < 12; i++) {
           const el = document.createElement('span');
           el.className = 'floater';
           el.textContent = syms[i % syms.length];
-          el.style.setProperty('--x', (Math.random() * 96).toFixed(1) + '%');
-          el.style.setProperty('--d', (14 + Math.random() * 12).toFixed(1) + 's');
-          el.style.setProperty('--dl', (-Math.random() * 24).toFixed(1) + 's');
-          el.style.setProperty('--fs', (0.9 + Math.random() * 1.2).toFixed(2) + 'rem');
-          el.style.setProperty('--r', ((Math.random() - 0.5) * 60).toFixed(0) + 'deg');
+          el.style.setProperty('--x', (4 + Math.random() * 92).toFixed(1) + '%');
+          el.style.setProperty('--d', (20 + Math.random() * 14).toFixed(1) + 's');
+          el.style.setProperty('--dl', (-Math.random() * 26).toFixed(1) + 's');
+          el.style.setProperty('--fs', (0.68 + Math.random() * 0.34).toFixed(2) + 'rem');
+          el.style.setProperty('--r', ((Math.random() - 0.5) * 24).toFixed(0) + 'deg');
           floaters.appendChild(el);
         }
       }
 
-      // code-rain canvas
+      // code-rain canvas — subtle, shorter trail, stable glyphs, masked near visual
       const cv = document.getElementById('heroCanvas');
       const hero = document.querySelector('.hero');
       if (cv && hero) {
         const ctx = cv.getContext('2d');
-        const chars = '01{}</>();=>$#[]&|';
-        const fs = 18, TRAIL = 12;
-        let w = 0, h = 0, cols = 0, heads = [], running = true, last = 0, frame = 0, color = '#2563EB';
+        const chars = '01{}</>()=>[];&|';
+        const fs = 14, TRAIL = 7;
+        let w = 0, h = 0, cols = 0, rows = 0, heads = [], grid = [], running = true, last = 0, frame = 0, color = '#2563EB';
         function size() {
           const dpr = Math.min(window.devicePixelRatio || 1, 2);
           w = hero.clientWidth; h = hero.clientHeight;
           cv.width = w * dpr; cv.height = h * dpr;
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
           cols = Math.floor(w / (fs * 2));
-          heads = Array.from({ length: cols }, () => Math.random() * (h / fs));
+          rows = Math.ceil(h / fs) + TRAIL + 4;
+          heads = Array.from({ length: cols }, () => Math.random() * Math.ceil(h / fs));
+          grid = Array.from({ length: cols }, () => Array.from({ length: rows }, () => chars[(Math.random() * chars.length) | 0]));
           ctx.font = '700 ' + fs + 'px "JetBrains Mono", monospace';
         }
         size();
@@ -1781,21 +1772,27 @@
         function draw(t) {
           if (!running) return;
           requestAnimationFrame(draw);
-          if (t - last < 55) return;
+          if (t - last < 65) return;
           last = t; frame++;
-          if (!motionOn) { ctx.clearRect(0, 0, w, h); return; }
           if (frame % 20 === 1) color = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || color;
           ctx.clearRect(0, 0, w, h);
           ctx.fillStyle = color;
           for (let i = 0; i < cols; i++) {
             const x = i * fs * 2 + fs * 0.5;
+            const headRow = Math.floor(heads[i]);
             for (let k = 0; k < TRAIL; k++) {
-              const y = (heads[i] - k) * fs;
+              const r = headRow - k;
+              if (r < 0 || r >= rows) continue;
+              const y = r * fs;
               if (y < 0 || y > h) continue;
-              ctx.globalAlpha = k === 0 ? 1 : (1 - k / TRAIL) * 0.8;
-              ctx.fillText(chars[(Math.random() * chars.length) | 0], x, y);
+              ctx.globalAlpha = k === 0 ? 0.45 : (1 - k / TRAIL) * 0.28;
+              ctx.fillText(grid[i][r], x, y);
             }
-            heads[i] += 0.6;
+            heads[i] += 0.45;
+            const hr = Math.floor(heads[i]);
+            if (hr >= 0 && hr < rows && Math.random() < 0.35) {
+              grid[i][hr] = chars[(Math.random() * chars.length) | 0];
+            }
             if (heads[i] * fs > h + TRAIL * fs && Math.random() > 0.97) heads[i] = 0;
           }
           ctx.globalAlpha = 1;
@@ -1811,7 +1808,6 @@
       if (frameEl && finePointer) {
         const vis = frameEl.parentElement;
         vis.addEventListener('pointermove', (e) => {
-          if (!motionOn) return;
           const r = frameEl.getBoundingClientRect();
           const x = (e.clientX - r.left) / r.width - 0.5;
           const y = (e.clientY - r.top) / r.height - 0.5;
